@@ -10,3 +10,9 @@ __pycache__/
 /mvpa/results_*/sub-*.tmp
 /mvpa/results_*/protocol.json
 /analysis35/ratings/
+
+# Reproducible professor checks: keep per-subject caches local
+/professor_checks/temporal_results/sub-*.csv
+/professor_checks/temporal_results/sub-*.json
+/professor_checks/temporal_results/*.tmp
+/professor_checks/temporal_results/protocol.json
