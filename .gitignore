@@ -16,3 +16,9 @@ results_all_subjects/
 
 # local archive of superseded drafts
 old/
+
+# Reproducible professor checks: keep per-subject caches local
+/professor_checks/temporal_results/sub-*.csv
+/professor_checks/temporal_results/sub-*.json
+/professor_checks/temporal_results/*.tmp
+/professor_checks/temporal_results/protocol.json
