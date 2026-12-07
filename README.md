@@ -14,7 +14,7 @@ Read the notebooks in this order. Each one is executed, so the results and figur
 
 | # | Notebook | What it shows |
 |---|---|---|
-| 1 | `healthy_final.ipynb` | Full analysis for *Healthy?*: ERP (the article's method), decoding within each participant, a general Yes − No pattern that transfers to new participants and new images, and controls for image appearance and for the answers of the other participants. Conclusion in the last cells. |
+| 1 | `healthy_final.ipynb` | Full analysis for *Healthy?*: ERP (the article's method), decoding within each participant (Rafaela's shrinkage LDA), a general Yes − No pattern that transfers to new participants and new images, and controls for image appearance and for the answers of the other participants. Conclusion in the last cells. |
 | 2 | `tasty_final.ipynb` | The same analysis for *Tasty?* |
 | 3 | `willingness_final.ipynb` | The same analysis for *Would you eat it?* |
 | 4 | `pooled_lda.ipynb` | Our best model: a regularised LDA trained on all the other participants. |
@@ -22,7 +22,7 @@ Read the notebooks in this order. Each one is executed, so the results and figur
 | 6 | `normalisation_comparison.ipynb` | Does the normalisation matter? z-score vs raw, Euclidean alignment, averaging over brain regions. |
 | 7 | `mvpa/` (Ali) and `ridge_accuracy.ipynb` | Regression of the 0–100 ratings (as in the article) with Ridge, SVR and boosting, on 35 participants, plus the accuracy of the Ridge model. |
 
-Each notebook saves its figures (`.png`) and tables (`.csv`) next to it, under the same name.
+Each notebook saves its figures (`.png`) in `figures/` and its tables (`.csv`) in `results/`, under the same name.
 
 ## Main results
 
@@ -79,9 +79,12 @@ In short:
 - `outils.py`: shared functions (loading one participant, time-resolved decoding, image features and visual control).
 - `stimuli/`: the 120 food images and their luminance and contrast (`FOODEEG_stimuli_info.csv`), from the dataset.
 - `ratings/`: ratings of the first participants, used in the early analyses.
-- Early analyses on 6 participants (Rafaela): `decoding_healthy_Rafaela.ipynb`, `classifiers_benchmark_Rafaela.ipynb`,
-  `erp_healthy_rafi.ipynb`, `regression.ipynb`, `visualisation_donnees.ipynb` and their figures and tables
-  (`*_6subjects*`, `regression_*`). The final notebooks extend them to all participants.
+- Early analyses on 6 participants, which the final notebooks extend to all participants:
+  - Rafaela: `decoding_healthy_Rafaela.ipynb` (per-participant LDA decoding of *Healthy?*, used in step 2 of the final
+    notebooks), `classifiers_benchmark_Rafaela.ipynb` (comparison of 8 classifiers, which led to the shrinkage LDA) and
+    `erp_healthy_rafi.ipynb` (ERP), with their figures and tables (`*_6subjects*`, `chance_control_sub006.png`).
+  - Firyal: `visualisation_donnees.ipynb` (first look at the data) and `regression.ipynb` (first regression of the
+    ratings; outputs `regression_*` in `results/` and `figures/`).
 - `s41597-026-07920-x_reference.pdf`: reference article.
 
 ## References
