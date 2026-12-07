@@ -1,0 +1,4 @@
+target,r,acc median (%),shuffled (%),n > shuffled,p (vs shuffled),AUC yes/no,acc yes/no (%),p yes/no (AUC > 0.5),"ceiling: true rating, acc yes/no (%)"
+healthiness,0.0651,50.5030,48.4830,20/35,0.0242,0.5077,50.8063,0.2604,86.3124
+tastiness,0.1375,53.0652,48.8082,23/35,0.0003,0.5533,53.7600,0.0001,80.2850
+willingness,0.1467,53.7462,48.7001,26/35,0.0000,0.5526,53.9215,0.0002,80.6854

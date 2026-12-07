@@ -10,3 +10,9 @@ __pycache__/
 /mvpa/results_*/sub-*.tmp
 /mvpa/results_*/protocol.json
 /analysis35/ratings/
+
+# per-participant cache, recomputed by the notebooks
+results_all_subjects/
+
+# local archive of superseded drafts
+old/
