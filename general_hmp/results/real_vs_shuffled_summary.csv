@@ -1,0 +1,4 @@
+alignment,mean_auc,mean_shuffled_auc,delta
+hmp3,0.5162,0.4970,0.0191
+prompt,0.5042,0.4982,0.0060
+response,0.5162,0.4951,0.0212

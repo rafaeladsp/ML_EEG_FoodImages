@@ -1,0 +1,3 @@
+comparison,mean_delta_auc,p_two_sided,n,p_holm
+hmp3_minus_prompt,0.012107,0.003599,112,0.007199
+hmp3_minus_response,-0.008239,0.052190,112,0.052190

@@ -1,0 +1,9 @@
+comparison,start_ms,end_ms,direction,p_corrected
+hmp3_minus_prompt,-242.187500,-222.656250,hmp3_higher,0.207958
+hmp3_minus_prompt,-183.593750,-183.593750,hmp3_higher,0.324935
+hmp3_minus_prompt,70.312500,89.843750,hmp3_higher,0.116177
+hmp3_minus_prompt,128.906250,285.156250,hmp3_higher,0.002200
+hmp3_minus_response,246.093750,285.156250,hmp3_higher,0.110578
+hmp3_minus_response,343.750000,460.937500,hmp3_higher,0.005199
+hmp3_minus_response,-144.531250,-66.406250,hmp3_lower,0.020396
+hmp3_minus_response,50.781250,50.781250,hmp3_lower,0.492302

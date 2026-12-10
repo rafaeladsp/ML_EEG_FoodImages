@@ -1,0 +1,20 @@
+{
+  "n_subjects": 112,
+  "repeats": 10,
+  "folds": 5,
+  "seed": 0,
+  "method": "Equal-weight mean source participant Yes-minus-No templates; no covariance correction / no pooled LDA",
+  "normalization": "Per-feature pooled source training-image mean/std; target participant completely excluded, no target calibration",
+  "data": "Matched Healthy? trials across prompt, response, HMP3; same extraction as alignment_comparison",
+  "leakage_checks": "Held-out participant subtracted from source sums/squares/pattern; global image folds exclude test images from every source participant",
+  "shuffled": "One fixed label permutation per participant, reused across all alignments/folds; descriptive noisy control, not 5000 label-refits",
+  "caveats": [
+    "Not numerically identical to final-notebook participant-wide z-scoring; preprocessing here avoids test-image and target-EEG fitting.",
+    "General template differs from own LDA. Compare HMP vs prompt/response within this general model to assess alignment.",
+    "All professor recordings considered; external official exclusion list not additionally applied.",
+    "HMP estimation itself is supplied by professor: its training scope and baseline handling still require clarification.",
+    "Paired sign-flip tests and clusters compare alignments; participant scores share training participants and images, hence exploratory inference only.",
+    "One fixed label shuffle is a diagnostic reference, not a full permutation null."
+  ],
+  "code_sha256": "dc5f7e50c99fbc7f67d6bc904dbc44b20a49a1bfb2aa6d19493e35b7b5c26691"
+}
