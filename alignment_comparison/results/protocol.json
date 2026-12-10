@@ -1,0 +1,14 @@
+{
+  "code": "81606bb53081922a0451f206528c3825aceec2d77cabb55c940fb313081d67f4",
+  "inputs": [
+    {
+      "size": 14623581964,
+      "mtime": 1795449571000000000
+    },
+    {
+      "size": 4069731647,
+      "mtime": 1796741127000000000
+    }
+  ],
+  "protocol": "health only; intersection of finite trials and response bounds; 38x5 samples; train-fold z-score+LDA lsqr shrinkage auto; SGKF5 seed0"
+}

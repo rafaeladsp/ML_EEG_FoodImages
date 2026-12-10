@@ -1,0 +1,11 @@
+comparison,start_ms,end_ms,direction,p_corrected
+hmp3_minus_prompt,-85.937500,-66.406250,hmp3_higher,0.171366
+hmp3_minus_prompt,304.687500,304.687500,hmp3_higher,0.552889
+hmp3_minus_prompt,421.875000,480.468750,hmp3_higher,0.032394
+hmp3_minus_response,304.687500,304.687500,hmp3_higher,0.705459
+hmp3_minus_response,480.468750,480.468750,hmp3_higher,0.863827
+hmp3_minus_response,-222.656250,-164.062500,hmp3_lower,0.026195
+hmp3_minus_response,-105.468750,-105.468750,hmp3_lower,0.362527
+hmp3_minus_response,-46.875000,-46.875000,hmp3_lower,0.905019
+hmp3_minus_response,-7.812500,-7.812500,hmp3_lower,0.844031
+hmp3_minus_response,31.250000,50.781250,hmp3_lower,0.203759

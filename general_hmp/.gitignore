@@ -1,0 +1,4 @@
+results*/features/
+results*/general_scores.npz
+__pycache__/
+logs/
