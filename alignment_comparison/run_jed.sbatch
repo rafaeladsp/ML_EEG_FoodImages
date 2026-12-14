@@ -10,8 +10,12 @@
 #SBATCH --output=logs/align-%j.out
 #SBATCH --error=logs/align-%j.err
 set -euo pipefail
+
+# Submit from the directory containing this script in a checkout of the project.
+cd "${SLURM_SUBMIT_DIR:?Submit with sbatch from this analysis directory}"
 module load gcc python
-source "$HOME/venvs/food/bin/activate"
-cd /scratch/bendaoud/food/alignment_comparison
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-srun python -u compare_alignments.py --native ../estimation_files/epoch_data.nc --hmp ../event_wise_activity/epoch_data_3.nc --workers 4
+source "${FOODEEG_VENV:-$HOME/venvs/food}/bin/activate"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export MPLCONFIGDIR="${SLURM_TMPDIR:-/tmp}/food-mpl-${SLURM_JOB_ID}"
+
+srun python -u compare_alignments.py --workers "$SLURM_CPUS_PER_TASK" "$@"

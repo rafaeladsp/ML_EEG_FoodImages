@@ -1,8 +1,9 @@
 """Reproducible food-rating regression with amplitude-preserving normalisation."""
-from pathlib import Path
+
 import hashlib
 import json
 import time
+from pathlib import Path
 
 import joblib
 import matplotlib.pyplot as plt
@@ -15,17 +16,21 @@ from sklearn.compose import TransformedTargetRegressor
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.model_selection import KFold, GridSearchCV
+from sklearn.model_selection import GridSearchCV, KFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
 
-TARGETS = {"healthiness": "rating_healthiness", "tastiness": "rating_tastiness",
-           "willingness": "rating_willingnessToEat"}
+TARGETS = {
+    "healthiness": "rating_healthiness",
+    "tastiness": "rating_tastiness",
+    "willingness": "rating_willingnessToEat",
+}
 
 
 class GlobalScale(TransformerMixin, BaseEstimator):
     """Divide every feature by ONE training-set RMS. Preserve amplitude ratios."""
+
     def fit(self, X, y=None):
         self.scale_ = float(np.sqrt(np.mean(np.asarray(X, dtype=float) ** 2)))
         if not np.isfinite(self.scale_) or self.scale_ <= 0:
@@ -45,19 +50,36 @@ def make_model(name, seed=42):
         model = Ridge(alpha=100.0)
     elif name == "CatBoost":
         from catboost import CatBoostRegressor
-        model = CatBoostRegressor(iterations=150, depth=3, learning_rate=0.05,
-                                  l2_leaf_reg=3, random_seed=seed, thread_count=1,
-                                  verbose=False, allow_writing_files=False)
+
+        model = CatBoostRegressor(
+            iterations=150,
+            depth=3,
+            learning_rate=0.05,
+            l2_leaf_reg=3,
+            random_seed=seed,
+            thread_count=1,
+            verbose=False,
+            allow_writing_files=False,
+        )
     elif name == "XGBoost":
         from xgboost import XGBRegressor
-        model = XGBRegressor(n_estimators=150, max_depth=3, learning_rate=0.05,
-                             reg_lambda=3, objective="reg:squarederror",
-                             tree_method="hist", random_state=seed, n_jobs=1)
+
+        model = XGBRegressor(
+            n_estimators=150,
+            max_depth=3,
+            learning_rate=0.05,
+            reg_lambda=3,
+            objective="reg:squarederror",
+            tree_method="hist",
+            random_state=seed,
+            n_jobs=1,
+        )
     else:
         raise ValueError(f"Unknown model: {name}")
     # y scaling is independent of electrode scaling. Fit both only on training.
     return TransformedTargetRegressor(
-        regressor=make_pipeline(GlobalScale(), model), transformer=StandardScaler())
+        regressor=make_pipeline(GlobalScale(), model), transformer=StandardScaler()
+    )
 
 
 def load_images(data_file, ratings_dir, subject):
@@ -95,9 +117,11 @@ def scores(y, prediction, folds):
             raise ValueError("Constant target in a test fold.")
         r = 0.0 if b.std() < 1e-12 else np.corrcoef(a, b)[0, 1]
         z.append(np.arctanh(np.clip(r, -0.999999, 0.999999)))
-    return {"r": float(np.tanh(np.mean(z))),
-            "R2": float(r2_score(y, prediction)),
-            "RMSE": float(np.sqrt(mean_squared_error(y, prediction)))}
+    return {
+        "r": float(np.tanh(np.mean(z))),
+        "R2": float(r2_score(y, prediction)),
+        "RMSE": float(np.sqrt(mean_squared_error(y, prediction))),
+    }
 
 
 def evaluate(X, y, name, n_splits, repeats, seed, tune_svr=False):
@@ -113,9 +137,13 @@ def evaluate(X, y, name, n_splits, repeats, seed, tune_svr=False):
             model = make_model(name, seed)
             if tune_svr and name == "SVR linear":
                 model = GridSearchCV(
-                    model, {"regressor__svr__C": [0.001, 0.01, 0.1, 1.0]},
+                    model,
+                    {"regressor__svr__C": [0.001, 0.01, 0.1, 1.0]},
                     cv=KFold(3, shuffle=True, random_state=seed + repeat),
-                    scoring="neg_mean_squared_error", n_jobs=1, error_score="raise")
+                    scoring="neg_mean_squared_error",
+                    n_jobs=1,
+                    error_score="raise",
+                )
             model.fit(X[train], y[train])
             predicted[test] = model.predict(X[test])
             fold_ids[test] = k
@@ -123,9 +151,12 @@ def evaluate(X, y, name, n_splits, repeats, seed, tune_svr=False):
         predictions.append(predicted)
     # Fisher aggregation is applied across folds AND repetitions for r.
     r = np.tanh(np.mean(np.arctanh(np.clip([s["r"] for s in all_scores], -0.999999, 0.999999))))
-    result = {"r": float(r), "R2": float(np.mean([s["R2"] for s in all_scores])),
-              "RMSE": float(np.mean([s["RMSE"] for s in all_scores])),
-              "time_s": time.perf_counter() - started}
+    result = {
+        "r": float(r),
+        "R2": float(np.mean([s["R2"] for s in all_scores])),
+        "RMSE": float(np.mean([s["RMSE"] for s in all_scores])),
+        "time_s": time.perf_counter() - started,
+    }
     return result, np.asarray(predictions)
 
 
@@ -136,12 +167,18 @@ def run(config, progress=print):
     subjects = list(config["subjects"])
     data = Path(config["data_file"]).expanduser()
     digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    stamp = {"config": config, "code_sha256": digest,
-             "data_size": data.stat().st_size, "data_mtime": data.stat().st_mtime_ns,
-             "ratings_sha256": {
-                 sub: hashlib.sha256((Path(config["ratings_dir"]) /
-                     f"FOODEEG_p{sub[4:]}_ratings.csv").read_bytes()).hexdigest()
-                 for sub in subjects}}
+    stamp = {
+        "config": config,
+        "code_sha256": digest,
+        "data_size": data.stat().st_size,
+        "data_mtime": data.stat().st_mtime_ns,
+        "ratings_sha256": {
+            sub: hashlib.sha256(
+                (Path(config["ratings_dir"]) / f"FOODEEG_p{sub[4:]}_ratings.csv").read_bytes()
+            ).hexdigest()
+            for sub in subjects
+        },
+    }
     identifier = hashlib.sha256(json.dumps(stamp, sort_keys=True).encode()).hexdigest()
     (root / "protocol.json").write_text(json.dumps(stamp, indent=2))
     results = []
@@ -154,17 +191,22 @@ def run(config, progress=print):
                 progress(f"{subject}: cached")
                 continue
         X, Y, images, times = load_images(data, config["ratings_dir"], subject)
-        saved = {"config_id": identifier, "subject": subject,
-                 "benchmark": [], "temporal": []}
+        saved = {"config_id": identifier, "subject": subject, "benchmark": [], "temporal": []}
         window = (times >= 200) & (times <= 500)
         features = X[:, :, window].mean(axis=2)
         for j, target in enumerate(TARGETS):
             for model in config["models"]:
                 metrics, prediction = evaluate(
-                    features, Y[:, j], model, config["benchmark_folds"],
-                    config["benchmark_repeats"], config["seed"])
+                    features,
+                    Y[:, j],
+                    model,
+                    config["benchmark_folds"],
+                    config["benchmark_repeats"],
+                    config["seed"],
+                )
                 saved["benchmark"].append(
-                    {"subject": subject, "target": target, "model": model, **metrics})
+                    {"subject": subject, "target": target, "model": model, **metrics}
+                )
                 progress(f"{subject} {target} {model}: r={metrics['r']:.4f}")
         for start in np.arange(-100, 1000, config["step_ms"]):
             mask = (times >= start) & (times < start + config["width_ms"])
@@ -173,13 +215,24 @@ def run(config, progress=print):
             features = X[:, :, mask].mean(axis=2)
             for j, target in enumerate(TARGETS):
                 metrics, _ = evaluate(
-                    features, Y[:, j], "SVR linear", config["temporal_folds"],
-                    config["temporal_repeats"], config["seed"],
-                    tune_svr=config.get("tune_temporal_svr", False))
+                    features,
+                    Y[:, j],
+                    "SVR linear",
+                    config["temporal_folds"],
+                    config["temporal_repeats"],
+                    config["seed"],
+                    tune_svr=config.get("tune_temporal_svr", False),
+                )
                 saved["temporal"].append(
-                    {"subject": subject, "target": target,
-                     "time_ms": float(times[mask].mean()),
-                     "window_start_ms": float(start), "n_samples": int(mask.sum()), **metrics})
+                    {
+                        "subject": subject,
+                        "target": target,
+                        "time_ms": float(times[mask].mean()),
+                        "window_start_ms": float(start),
+                        "n_samples": int(mask.sum()),
+                        **metrics,
+                    }
+                )
         temporary = cache.with_suffix(".tmp")
         joblib.dump(saved, temporary)
         temporary.replace(cache)
@@ -187,10 +240,17 @@ def run(config, progress=print):
         progress(f"{subject}: complete ({len(results)}/{len(subjects)})")
     detail = pd.DataFrame([row for result in results for row in result["benchmark"]])
     detail.to_csv(root / "benchmark_detail.csv", index=False, float_format="%.4f")
-    summary = detail.groupby(["target", "model"]).agg(
-        mean_r=("r", "mean"), std_r=("r", "std"),
-        n_r_above_0=("r", lambda a: int((a > 0).sum())),
-        mean_R2=("R2", "mean"), mean_RMSE=("RMSE", "mean")).reset_index()
+    summary = (
+        detail.groupby(["target", "model"])
+        .agg(
+            mean_r=("r", "mean"),
+            std_r=("r", "std"),
+            n_r_above_0=("r", lambda a: int((a > 0).sum())),
+            mean_R2=("R2", "mean"),
+            mean_RMSE=("RMSE", "mean"),
+        )
+        .reset_index()
+    )
     summary.to_csv(root / "benchmark_summary.csv", index=False, float_format="%.4f")
     temporal = pd.DataFrame([row for result in results for row in result["temporal"]])
     temporal.to_csv(root / "temporal_detail.csv", index=False, float_format="%.4f")
@@ -204,8 +264,12 @@ def report(temporal, output_dir, n_permutations=5000, seed=42):
     times = np.sort(temporal.time_ms.unique())
     z = []
     for target in TARGETS:
-        matrix = temporal[temporal.target == target].pivot(
-            index="subject", columns="time_ms", values="r").loc[subjects, times].to_numpy()
+        matrix = (
+            temporal[temporal.target == target]
+            .pivot(index="subject", columns="time_ms", values="r")
+            .loc[subjects, times]
+            .to_numpy()
+        )
         if not np.isfinite(matrix).all():
             raise ValueError("Incomplete temporal results.")
         z.append(np.arctanh(np.clip(matrix, -0.999999, 0.999999)))
@@ -213,35 +277,47 @@ def report(temporal, output_dir, n_permutations=5000, seed=42):
     n = len(subjects)
     if n < 3:
         raise ValueError("At least three subjects are needed for group reporting.")
+
     def t_stat(values):
-        return values.mean(axis=0) / np.maximum(values.std(axis=0, ddof=1)/np.sqrt(n), 1e-12)
-    threshold = stats.t.ppf(0.95, n-1)
+        return values.mean(axis=0) / np.maximum(values.std(axis=0, ddof=1) / np.sqrt(n), 1e-12)
+
+    threshold = stats.t.ppf(0.95, n - 1)
+
     def clusters(curve):
         labels, count = ndimage.label(curve > threshold)
-        return [(np.flatnonzero(labels == i), curve[labels == i].sum())
-                for i in range(1, count+1)]
+        return [
+            (np.flatnonzero(labels == i), curve[labels == i].sum()) for i in range(1, count + 1)
+        ]
+
     observed = t_stat(z)
     rng = np.random.default_rng(seed)
     null = []
     for _ in range(n_permutations):
         t = t_stat(z * rng.choice([-1, 1], (n, 1, 1)))
-        null.append(max([mass for curve in t for _,mass in clusters(curve)], default=0))
+        null.append(max([mass for curve in t for _, mass in clusters(curve)], default=0))
     rows = []
-    for i,target in enumerate(TARGETS):
-        for idx,mass in clusters(observed[i]):
-            rows.append({"target":target, "start_ms":times[idx[0]], "end_ms":times[idx[-1]],
-                         "p_fwer":(1+np.sum(np.asarray(null)>=mass))/(n_permutations+1)})
-    cluster_table = pd.DataFrame(rows,columns=["target","start_ms","end_ms","p_fwer"])
-    cluster_table.to_csv(root/"temporal_clusters.csv",index=False,float_format="%.4f")
-    fig, axes = plt.subplots(1,3,figsize=(14,4),sharey=True)
-    for i,(ax,target) in enumerate(zip(axes,TARGETS)):
-        individual = np.tanh(z[:,i])
-        for curve in individual:ax.plot(times,curve,color="0.85",linewidth=0.5)
-        ax.plot(times,individual.mean(axis=0),color="tab:blue",label="Mean")
-        ax.axhline(0,color="0.3",linestyle="--")
-        ax.axvline(0,color="0.3",linestyle=":")
-        ax.set(title=target,xlabel="Time from image onset (ms)",ylabel="Pearson r")
+    for i, target in enumerate(TARGETS):
+        for idx, mass in clusters(observed[i]):
+            rows.append(
+                {
+                    "target": target,
+                    "start_ms": times[idx[0]],
+                    "end_ms": times[idx[-1]],
+                    "p_fwer": (1 + np.sum(np.asarray(null) >= mass)) / (n_permutations + 1),
+                }
+            )
+    cluster_table = pd.DataFrame(rows, columns=["target", "start_ms", "end_ms", "p_fwer"])
+    cluster_table.to_csv(root / "temporal_clusters.csv", index=False, float_format="%.4f")
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4), sharey=True)
+    for i, (ax, target) in enumerate(zip(axes, TARGETS)):
+        individual = np.tanh(z[:, i])
+        for curve in individual:
+            ax.plot(times, curve, color="0.85", linewidth=0.5)
+        ax.plot(times, individual.mean(axis=0), color="tab:blue", label="Mean")
+        ax.axhline(0, color="0.3", linestyle="--")
+        ax.axvline(0, color="0.3", linestyle=":")
+        ax.set(title=target, xlabel="Time from image onset (ms)", ylabel="Pearson r")
         ax.legend()
     fig.tight_layout()
-    fig.savefig(root/"temporal_svr.png",dpi=170)
-    return cluster_table,fig
+    fig.savefig(root / "temporal_svr.png", dpi=170)
+    return cluster_table, fig

@@ -1,59 +1,64 @@
-# HMP dans le modèle general : Healthy?
+# Does HMP alignment improve decoding across participants?
 
-Le modèle principal est le motif général Yes − No, comme general_template dans
-healthy_final.ipynb : moyenne à poids égaux des motifs des AUTRES participants.
-Ce n'est pas la LDA pooled/corrigée par covariance de pooled_lda.ipynb et ce
-n'est pas une moyenne des AUC own. On compare prompt, réponse, HMP3 dans ce
-même modèle pour isoler l'alignement.
+[View the figure](results/real/alignment_comparison.png) · [Read the notebook](general_hmp.ipynb) · [Project setup](../README.md)
 
-Même intersection d'essais que alignment_comparison : identifiants et étiquettes
-vérifiés, données finies, fenêtre réponse disponible. Min 10 Yes et 10 No.
-38 fenêtres de 5 points (~19,5 ms), mêmes 64 électrodes et mêmes fenêtres
-relatives (−250 à environ +488 ms). 5 plis d'images globaux, 10 répétitions,
-graines 0..9. Chaque participant est laissé hors apprentissage ; les images
-test sont exclues de tous les participants sources.
+For the 112 participants, 12,373 healthiness trials survived the
+[matched-window checks](../alignment_comparison/README.md). Each participant
+contributes equally to the mean. The saved [participant counts](results/participants.csv)
+range from 70 to 120 trials.
 
-IMPORTANT : le z-score du notebook final est calculé sur les essais de chaque
-participant avant les plis. Ici la moyenne et l'écart-type par feature sont
-appris seulement sur les images d'entraînement des AUTRES participants, et
-appliqués aux sources et à la cible. Aucune calibration sur la cible. Cette
-variante stricte évite cette utilisation des images test mais ne reproduit pas
-numériquement les scores des notebooks finaux. Ils restent intacts.
+| Landmark | Mean AUC | One label shuffle | HMP 3 minus landmark | Holm p |
+| --- | ---: | ---: | ---: | ---: |
+| Question onset | 0.5042 | 0.4982 | +0.011992 | 0.000800 |
+| Button press | 0.5162 | 0.4951 | −0.000075 | 0.979804 |
+| HMP event 3 | 0.5162 | 0.4970 | — | — |
 
-Un seul mélange d'étiquettes par participant est réutilisé pour les 3
-alignements comme contrôle descriptif. Ce n'est pas 5000 réentraînements sur
-des étiquettes mélangées. Les tests et clusters appariés des courbes corrigent
-les deux comparaisons HMP-prompt/HMP-réponse, et sont exploratoires : les
-participants partagent des données d'entraînement et des images, leurs scores
-ne sont donc pas indépendants au sens strict de l'inférence de groupe.
-L'apprentissage HMP en amont et le prétraitement des exports sont à clarifier
-avec le professeur. Aucune interprétation cognitive automatique de l'événement 3.
+HMP 3 improved mean AUC relative to question onset. We detected no mean
+advantage relative to the key press. The [cluster table](results/real/paired_clusters.csv)
+shows different temporal profiles. Each time axis is relative to its own landmark.
+The boundaries are bin centres, with no claim about exact neural onsets.
 
-## Exécuter
+## Run from the repository root
 
-Sur Jed, dans /scratch/bendaoud/food/general_hmp :
-mkdir -p logs
-sbatch run_jed.sbatch
+Set `FOODEEG_NATIVE` and `FOODEEG_HMP3` as described in the project setup.
+The code imports `project_paths.py` and the adjacent `alignment_comparison` package.
 
-Il faut aussi alignment_comparison/compare_alignments.py juste à côté.
-Le fichier natif et l'export HMP sont déjà sur Jed après la comparaison own.
-Les features sont mises en cache par participant. Relancer avec les mêmes
-entrées et code réutilise ces features. Les scores complets sont également
-mis en cache. L'ancienne courbe own n'est pas réutilisée comme score general.
+```bash
+python general_hmp/run_general.py --subjects 6 --repeats 1 --workers 2 --out runs/check
+python general_hmp/run_general.py --repeats 10 --workers 4 --out runs/general
+```
 
-Test local court :
-python run_general.py --subjects 6 --repeats 1 --out results_smoke
+`--native` and `--hmp` override environment variables. A partial run without
+`--out` defaults to `results_smoke/`. Full runs default to `results/`.
+Use separate output directories for concurrent runs. An interrupted run
+can reuse matched features. Complete scores and valid fold counts are cached
+in `general_scores.npz`. Caches depend on the code and input sizes and modification times.
 
-## Sorties
+## What is fitted
 
-results/real/alignment_comparison.png : trois courbes general réelles.
-results/shuffled/alignment_comparison.png : trois courbes contrôle.
-results/real/paired_tests.csv et paired_clusters.csv : comparaisons d'alignements.
-results/real_vs_shuffled_summary.csv : AUC moyennes réelles et contrôle.
-results/general_scores.npz : scores par participant et nombre de plis valides.
-results/participants.csv : exclusions et effectifs de l'ensemble initial.
-results/protocol.json : méthode, paramètres et limites.
+1. Draw five global image folds for each of ten repetitions (seeds 0–9).
+   Test images are held out across **all** participants. Every alignment uses
+   exactly the same trials and splits.
+2. Leave one participant out. Compute each remaining participant's Yes-minus-No
+   mean difference on training images. Average those patterns with equal
+   participant weights. Scaling uses the pooled source training trials per
+   channel and bin. No target EEG or target label contributes to that fit.
+3. Divide the difference pattern by the training SD and score the target's
+   standardised EEG by dot product across channels. This is the template
+   decoder. The pooled LDA experiment additionally models covariance.
+4. Compute ROC AUC separately per fold and bin. Average over valid test folds
+   for each participant, then across the 38 bins and participants for the main
+   contrast. A single-class test fold has undefined AUC. In the archived run
+   one participant had 49 valid folds and the remaining 111 had 50, in each
+   condition. See [counts](results/valid_folds.csv).
+5. Repeat with one fixed within-person permutation of labels (seed 12345)
+   as a diagnostic. The [summary](results/real_vs_shuffled_summary.csv) and
+   [individual scores](results/real_vs_shuffled_detail.csv) compare real and
+   shuffled scores. The [paired tests](results/real/paired_tests.csv) compare
+   real alignments. See [shared inference](../alignment_comparison/README.md#paired-inference).
 
-Comparer les alignements dans ce protocole est l'objectif principal ; comparer
-own LDA à general template mêle un changement de modèle et de population
- d'entraînement. Ne pas attribuer cette différence uniquement à HMP.
+The source-only scaling differs from the participant-wide scaling of the main
+notebooks. The HMP export came from the lab. We cannot establish from the export
+alone which trials informed the upstream HMP fit. Participants also share training
+examples and images, so the group tests are exploratory. The single shuffle
+does not supply a permutation distribution for above-chance inference.

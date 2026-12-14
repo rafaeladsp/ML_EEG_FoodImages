@@ -42,4 +42,7 @@ Fenêtres fixées : display 200–700 ms ; choice 500–1000 ms ; main −400 à
 Les signaux sont traités comme des volts, conformément à la convention EEG et aux amplitudes observées ; le fichier ne précise pas explicitement l’unité. Filtrage réalisé sur les epochs entières disponibles, avec effets de bord possibles : le continu serait préférable. Filtres non causaux et lissage centré : ne pas en déduire un début d’effet précis. Le rejet change les essais évalués. Résultats exploratoires, pas de test de significativité ni sélection du meilleur filtre sur ces scores.
 
 
-Ouvrir `recommandations_prof.ipynb` pour lancer ou lire les résultats. Dépendances : numpy, pandas, xarray, netCDF4, scipy et scikit-learn. Le script ne modifie pas les anciens fichiers et charge un sujet à la fois. Les résultats par sujet sont écrits progressivement dans `results/detail.csv` ; relancer recalcule les sujets.
+Depuis la racine du dépôt, suivre le [guide d’installation](../README.md).
+Les deux notebooks affichent les résultats enregistrés par défaut. Passer
+`RECOMPUTE` à `True` pour relancer les 35 sujets dans un dossier séparé.
+Le contrôle temporel réutilise son cache si le protocole et les données correspondent.

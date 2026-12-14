@@ -1,0 +1,14 @@
+# Python 3.12, analysis notebooks and tests
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+xarray==2023.6.0
+netCDF4==1.7.5.1.post1
+scikit-learn==1.7.2
+matplotlib==3.9.2
+joblib==1.4.2
+threadpoolctl==3.5.0
+Pillow==10.4.0
+Jinja2==3.1.4
+ipykernel==6.28.0
+jupyterlab==4.2.5

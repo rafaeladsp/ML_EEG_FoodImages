@@ -1,19 +1,26 @@
-Ouvrir ce dossier dans VS Code puis EEG_Food_choice.ipynb.
-Installer requirements.txt dans le kernel choisi si besoin.
+HMP event 3 | Replication of the lab's within-participant analysis
 
-PREMIER TEST : événement 3
-Donnée requise : event_wise_activity/epoch_data_3.nc (3,79 Go sur SharePoint).
-Le téléchargement a été demandé mais sa présence doit être confirmée.
-La copie locale utilise open_dataset : un sujet est chargé à la fois.
-Les originaux exacts sont conservés dans originals/.
-Le modèle original du professeur contient StandardScaler ; il est conservé pour référence.
-Aucun entraînement n'a été lancé.
+Open EEG_Food_choice.ipynb to inspect the archived results without loading EEG.
+The final 112-participant figure is plots/decoding_hmp_event3.png. The earlier
+six-person pilot is superseded. The original lab notebooks are in originals/.
 
-EXPORT DES SIX ÉVÉNEMENTS (optionnel)
-plot_and_export_event_activity.ipynb nécessite aussi hmp et mne,
-ainsi que estimation_files/models.pkl (pas encore récupéré).
-Le gros epoch_data.nc existant est réutilisé via un lien.
-L'export peut consommer beaucoup de mémoire : inutile si les .nc exportés sont téléchargés.
+From the repository root, set FOODEEG_HMP3 to the lab's exported
+event_wise_activity/epoch_data_3.nc and run
 
-Ce dossier reproduit la structure utile pour démarrer ; ce n'est pas une copie intégrale du OneDrive.
-Les dossiers data/ et code/ sont actuellement vides.
+    python food_prof/resume_hmp.py --workers 2 --out runs/event3
+
+The script keeps valid Healthy? Yes/No trials with complete finite HMP epochs.
+It averages consecutive blocks of five samples, dropping the final incomplete
+block, and fits standardised shrinkage LDA in five stratified image folds.
+Participants need at least ten trials per answer. New caches are fingerprinted
+in the output directory. The archived run used its original notebook caches.
+Use alignment_comparison/ to compare landmarks on an identical trial set.
+
+Optional export from the lab's fitted HMP model
+
+The supplied event-3 file is sufficient for all decoding analyses. To regenerate
+the event files with plot_and_export_event_activity.ipynb, use the lab's HMP
+and MNE environment and place epoch_data.nc, models.pkl and info.fif in
+food_prof/estimation_files/. This upstream step loads the native file in memory.
+The notebook writes to food_prof/exported_events/. Set FOODEEG_HMP3 explicitly
+to use a regenerated file. The fitted lab model is not distributed here.

@@ -7,80 +7,31 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 from PIL import Image
-from sklearn.model_selection import (
-    StratifiedGroupKFold,
-    StratifiedKFold,
-    cross_val_score,
-)
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, cross_val_score
 
-DATA_FILE = Path(__file__).with_name("epoch_data_6sujets.nc")
+from project_paths import pilot_file
 
 
 def load_subject(name, data_file=None):
-    """Return X (epoch, channel, time_ms), y (No=0, Yes=1) and the image codes.
+    """Read image epochs, with each image's Healthy answer on all three views."""
+    return _load_event(name, "display", data_file)
 
-    Labels are taken from the "health" trials and copied to every "display"
-    trial of the same image. Only the requested subject is read.
-    Without an explicit path, look for the file next to this module, then in Downloads.
-    """
-    if data_file is None:
-        data_file = DATA_FILE if DATA_FILE.is_file() else Path.home() / "Downloads" / DATA_FILE.name
-    recording = name if name.endswith("_task-categorisation") else f"{name}_task-categorisation"
-    with xr.open_dataset(Path(data_file).expanduser(), engine="netcdf4") as ds:
-        if recording not in ds.indexes["recording"]:
-            raise ValueError(f"Recording not found: {recording}")
-        subject = ds.sel(recording=recording)
-        epochs = np.flatnonzero(subject["event_name"].values == "display")
-        trials = subject.isel(epoch=epochs)
-        images = trials["food_image_code"].values
-        health = trials["event_type"].values == "health"
-        answers = trials["resp_choice"].values[health]
-
-        health_images = images[health]
-        if np.any(np.isin(images, ["", "nan", "None"])):
-            raise ValueError(f"{name}: missing image code.")
-        if len(np.unique(health_images)) != len(health_images):
-            raise ValueError(f"{name}: several Healthy? trials for one image.")
-        if not np.isin(answers, ["Yes", "No"]).all():
-            raise ValueError(f"{name}: missing or invalid Healthy? answer.")
-        label = dict(zip(health_images, answers == "Yes"))
-        missing = set(images) - label.keys()
-        if missing:
-            raise ValueError(f"{name}: {len(missing)} images without a Healthy? answer.")
-        y = np.array([label[image] for image in images], dtype=int)
-
-        time_ms = subject["sample"].values * 1000 / np.asarray(ds.attrs["sfreq"]).item()
-        window = np.flatnonzero((time_ms >= -100) & (time_ms <= 1000))
-        start, stop = window[0], window[-1] + 1
-        X = (
-            trials["data"]
-            .isel(sample=slice(start, stop))
-            .reset_coords(drop=True)
-            .rename({"sample": "time_ms"})
-            .assign_coords(
-                time_ms=time_ms[start:stop],
-                food_image_code=("epoch", images),
-            )
-            .rename("EEG")
-            .load()
-        )
-    return X, y, images
 
 def load_subject_choice(name, data_file=None):
-    """Return X (epoch, channel, time_ms), y (No=0, Yes=1) and the image codes.
+    """Read question epochs, with each image's Healthy answer on all three questions."""
+    return _load_event(name, "choice", data_file)
 
-    Labels are taken from the "health" trials and copied to every "display"
-    trial of the same image. Only the requested subject is read.
-    Without an explicit path, look for the file next to this module, then in Downloads.
-    """
+
+def _load_event(name, event, data_file):
+    """Return EEG (trial, electrode, time_ms), binary labels and image groups."""
     if data_file is None:
-        data_file = DATA_FILE if DATA_FILE.is_file() else Path.home() / "Downloads" / DATA_FILE.name
+        data_file = pilot_file()
     recording = name if name.endswith("_task-categorisation") else f"{name}_task-categorisation"
     with xr.open_dataset(Path(data_file).expanduser(), engine="netcdf4") as ds:
         if recording not in ds.indexes["recording"]:
             raise ValueError(f"Recording not found: {recording}")
         subject = ds.sel(recording=recording)
-        epochs = np.flatnonzero(subject["event_name"].values == "choice")
+        epochs = np.flatnonzero(subject["event_name"].values == event)
         trials = subject.isel(epoch=epochs)
         images = trials["food_image_code"].values
         health = trials["event_type"].values == "health"
@@ -115,6 +66,7 @@ def load_subject_choice(name, data_file=None):
             .load()
         )
     return X, y, images
+
 
 def decode_time(X, y, groups, clf, *, n_splits=5, seed=42, grouped=True):
     """Return the mean AUC at each time point, using the same folds at every time point.
@@ -140,7 +92,9 @@ def decode_time(X, y, groups, clf, *, n_splits=5, seed=42, grouped=True):
         raise ValueError("A fold contains only one class. Reduce n_splits.")
 
     auc = [
-        cross_val_score(clf, eeg[:, :, t], y, cv=folds, scoring="roc_auc", error_score="raise").mean()
+        cross_val_score(
+            clf, eeg[:, :, t], y, cv=folds, scoring="roc_auc", error_score="raise"
+        ).mean()
         for t in range(eeg.shape[2])
     ]
     return xr.DataArray(auc, dims="time_ms", coords={"time_ms": X.time_ms}, name="auc")
@@ -159,8 +113,12 @@ def chance_control(X, y, groups, clf, *, n_permutations=20, n_splits=5, seed=42)
     rng = np.random.default_rng(seed)
     curves = [
         decode_time(
-            X, rng.permutation(image_labels)[inverse], groups, clf,
-            n_splits=n_splits, seed=seed,
+            X,
+            rng.permutation(image_labels)[inverse],
+            groups,
+            clf,
+            n_splits=n_splits,
+            seed=seed,
         )
         for _ in range(n_permutations)
     ]
@@ -189,31 +147,44 @@ REPO = Path(__file__).parent
 
 def image_features(path):
     """8 visual features of one image (white background excluded)."""
-    rgb = np.asarray(Image.open(path).convert("RGB"), dtype=float)
+    with Image.open(path) as image:
+        rgb = np.asarray(image.convert("RGB"), dtype=float)
+        hsv = np.asarray(image.convert("HSV"), dtype=float)
     food = ~(rgb > 235).all(axis=2)
     R, G, B = (rgb[..., k][food] for k in range(3))
-    hsv = np.asarray(Image.open(path).convert("HSV"), dtype=float)
     rg, yb = R - G, (R + G) / 2 - B
     gy, gx = np.gradient(rgb.mean(axis=2))
-    return {"red": R.mean(), "green": G.mean(), "blue": B.mean(),
-            "saturation": hsv[..., 1][food].mean(),
-            "greenness": (G - (R + B) / 2).mean(),
-            "colourfulness": np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2),
-            "food area": food.mean(), "edge density": np.hypot(gx, gy).mean()}
+    return {
+        "red": R.mean(),
+        "green": G.mean(),
+        "blue": B.mean(),
+        "saturation": hsv[..., 1][food].mean(),
+        "greenness": (G - (R + B) / 2).mean(),
+        "colourfulness": np.sqrt(rg.std() ** 2 + yb.std() ** 2)
+        + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2),
+        "food area": food.mean(),
+        "edge density": np.hypot(gx, gy).mean(),
+    }
 
 
 def load_image_features():
     """Table of the 10 z-scored features, one row per image code ("foodImage.X")."""
-    info = pd.read_csv(REPO / "stimuli/FOODEEG_stimuli_info.csv", encoding="utf-8-sig").set_index("foodImageCode")
+    info = pd.read_csv(REPO / "stimuli/FOODEEG_stimuli_info.csv", encoding="utf-8-sig").set_index(
+        "foodImageCode"
+    )
     mapping = pd.read_csv(REPO / "ratings/FOODEEG_p006_ratings.csv")[["stimCode", "stimPath"]]
     rows = []
     for _, m in mapping.iterrows():
         file = m.stimPath.split("/")[-1]
         number = int(file.split(".")[0])
-        rows.append({"code": f"foodImage.{m.stimCode}",
-                     "luminance": info.loc[number, "mean_luminance"],
-                     "contrast": info.loc[number, "RMS_contrast"],
-                     **image_features(REPO / "stimuli" / file)})
+        rows.append(
+            {
+                "code": f"foodImage.{m.stimCode}",
+                "luminance": info.loc[number, "mean_luminance"],
+                "contrast": info.loc[number, "RMS_contrast"],
+                **image_features(REPO / "stimuli" / file),
+            }
+        )
     feats = pd.DataFrame(rows).set_index("code")
     return (feats - feats.mean()) / feats.std()
 
@@ -235,7 +206,10 @@ def decode_time_visual_control(X, y, groups, clf, features, *, n_splits=5, seed=
         resid = (flat - Z @ beta).reshape(eeg.shape)
         fold = [(tr, te)]
         for t in range(eeg.shape[2]):
-            auc[t] += cross_val_score(clf, resid[:, :, t], y, cv=fold, scoring="roc_auc").mean() / n_splits
+            auc[t] += (
+                cross_val_score(clf, resid[:, :, t], y, cv=fold, scoring="roc_auc").mean()
+                / n_splits
+            )
     return xr.DataArray(auc, dims="time_ms", coords={"time_ms": X.time_ms}, name="auc")
 
 

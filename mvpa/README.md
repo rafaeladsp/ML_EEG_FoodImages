@@ -6,9 +6,10 @@ This complements the binary classification analyses in the final notebooks.
 ## Run
 
 Open `mvpa_svr_boosting.ipynb` from the repository root or the `mvpa` folder.
-The first cell installs the dependencies. Set the data and ratings paths in
-`config` before running. By default the EEG file is `~/Downloads/epoch_data.nc`
-and ratings are local `analysis35/ratings/FOODEEG_pXXX_ratings.csv` files.
+Install the extra regressors with `python -m pip install -r mvpa/requirements.txt`
+from the repository root. Set `FOODEEG_NATIVE` as described in the
+[project setup](../README.md). Place the ratings in
+`analysis35/ratings/FOODEEG_pXXX_ratings.csv` files.
 These data are not included in Git. Participant IDs are in
 `analysis35/subjects.csv` (35 participants selected for the earlier analysis).
 

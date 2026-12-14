@@ -10,9 +10,12 @@
 #SBATCH --output=logs/general-%j.out
 #SBATCH --error=logs/general-%j.err
 set -euo pipefail
+
+# Submit from the directory containing this script in a checkout of the project.
+cd "${SLURM_SUBMIT_DIR:?Submit with sbatch from this analysis directory}"
 module load gcc python
-source "$HOME/venvs/food/bin/activate"
-cd /scratch/bendaoud/food/general_hmp
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+source "${FOODEEG_VENV:-$HOME/venvs/food}/bin/activate"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export MPLCONFIGDIR="${SLURM_TMPDIR:-/tmp}/food-mpl-${SLURM_JOB_ID}"
-srun python -u run_general.py --native ../estimation_files/epoch_data.nc --hmp ../event_wise_activity/epoch_data_3.nc --workers 4 --repeats 10
+
+srun python -u run_general.py --workers "$SLURM_CPUS_PER_TASK" "$@"

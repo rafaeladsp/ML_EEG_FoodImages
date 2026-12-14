@@ -22,3 +22,24 @@ old/
 /professor_checks/temporal_results/sub-*.json
 /professor_checks/temporal_results/*.tmp
 /professor_checks/temporal_results/protocol.json
+
+# Environments, editor state and data copied from the lab
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+/food_prof.zip
+/data/
+/estimation_files/
+/food_prof/estimation_files/
+/food_prof/exported_events/
+**/logs/
+**/results_smoke/
+**/results_rerun/
+**/results_one_subject/
+/food_prof/plots_smoke/
+/food_prof/plots/cache/
+/food_prof/choice/
+/professor_checks/rerun_*/
+/alignment_comparison/results/sub-*.json
+/alignment_comparison/results/*.tmp
+/runs/
