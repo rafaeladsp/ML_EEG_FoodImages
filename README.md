@@ -1,198 +1,181 @@
 # Decoding food judgements from single-trial EEG
 
-Rafaela Da Silva Pinho, Ali Bendaoud and Firyal El Alj · EPFL CS-433
+Rafaela Da Silva Pinho, Ali Bendaoud and Firyal El Alj · EPFL CS-433, Machine Learning
 
-Can we predict whether a participant will judge a food as healthy, and when is that
-information detectable? The main analyses use FOODEEG recordings from 112 participants.
-Each image was first presented for two seconds. The question followed the image.
-A **choice** epoch starts at the question. The **response** is the subsequent key press.
+In the FOODEEG dataset, 112 participants saw food images and answered Yes or
+No to *Healthy?*, *Tasty?* or *Would you eat it?* while their EEG was recorded.
+Each image is shown for two seconds, then the question appears and the
+participant presses a key. This project asks whether the Yes/No answer can be
+predicted from the EEG of a single trial, at which moment of the trial it is
+best decoded, and whether what is decoded is the judgement or the appearance
+of the food.
 
-## Read the results
+## Main results (*Healthy?*, 112 participants)
 
-The following links open the archived outputs. Reading them requires no EEG data or cluster access.
+All scores are ROC AUCs (0.5 = chance) for participants and images never used
+for training.
 
-| Research question | Analysis | Evidence |
+| Model | Image | Question | Response | Where |
+| --- | --- | --- | --- | --- |
+| Per-participant LDA (200–500 ms) | 0.513 | | | [step 2](2_classification/01_healthy_general_pattern.ipynb) |
+| General pattern (mean Yes − No pattern of the other participants) | 0.531 | 0.535 | 0.545 | [step 3](2_classification/01_healthy_general_pattern.ipynb) |
+| Pooled LDA (γ = 0.5) | 0.538 | 0.562 | **0.568** | [pooled LDA](2_classification/04_pooled_lda.ipynb) |
+| General pattern after the visual control | 0.510 (n.s.) | 0.528 | 0.533 | [step 4](2_classification/01_healthy_general_pattern.ipynb) |
+| Image features alone, no EEG | 0.593 | | | [step 4](2_classification/01_healthy_general_pattern.ipynb) |
+| Answers of the other participants (consensus) | 0.895 | | | [consensus](2_classification/05_accuracy_and_consensus.ipynb) |
+
+- The answer is decoded above chance, best close to the decision. The pooled
+  LDA reaches a balanced accuracy of 56.1% (chance 50%).
+- During the image, the decoded signal is mostly explained by the visual
+  features of the food. Around the decision, it is not.
+- Adding the EEG to the consensus does not improve the prediction: the EEG
+  mainly carries the part of the judgement that people share.
+- Aligning the EEG on the HMP event 3 improves decoding over question onset,
+  but not over the key press (see `general_hmp/`).
+
+*Tasty?* and *Would you eat it?* give the same picture with slightly higher
+AUCs (best 0.587 and 0.583, pooled LDA, image period).
+
+## Repository map
+
+The folders are numbered in the order of the analysis.
+
+| Folder / file | Content | Author |
 | --- | --- | --- |
-| Do occipital responses differ between Yes and No? | [Healthiness, step 1](healthy_final.ipynb) | [ERP](figures/healthy_final_1_erp.png) and [summary](results/healthy_final_summary.csv) |
-| Can we decode a judgement within a participant? | [Six-subject model comparison](classifiers_benchmark_Rafaela.ipynb) and [step 2](healthy_final.ipynb) | [Pilot scores](benchmark_healthy_6subjects_summary.csv) and [time-resolved LDA](figures/healthy_final_2_lda.png) |
-| Does a pattern learned from others transfer? | [Steps 3–4](healthy_final.ipynb) | [Own and general patterns](results/healthy_final_template.csv), [learning curve](results/healthy_final_learning_curve.csv), [visual and consensus controls](results/healthy_final_controls.csv) |
-| Does accounting for covariance help? | [Pooled LDA](pooled_lda.ipynb) | [AUC by period](results/pooled_lda_periods.csv) and [balanced accuracy](results/pooled_lda_accuracy.csv) |
-| Does EEG improve prediction beyond the other participants’ answers? | [Single-trial predictions](prediction_test.ipynb) | [Consensus comparison](results/prediction_test_consensus.csv) |
-| Does the temporal landmark matter? | [General HMP comparison](general_hmp/README.md) | [Figure](general_hmp/results/real/alignment_comparison.png), [paired tests](general_hmp/results/real/paired_tests.csv), [clusters](general_hmp/results/real/paired_clusters.csv) |
+| **`0_preprocessing/`** | | |
+| [`read_data.py`](0_preprocessing/read_data.py) | Optional: rebuilds the epochs from the raw BIDS release (filtering, GEDAI, epoching). The analyses start from the lab-provided epochs. | Rafaela, Ali |
+| `info.fif` | Electrode positions (MNE), produced by `read_data.py` | |
+| **`1_pilot_6_participants/`** | First tests on 6 participants | |
+| [`01_data_exploration`](1_pilot_6_participants/01_data_exploration.ipynb) | Structure of the trials, single trials vs ERP, what a classifier receives | Firyal |
+| [`02_erp_pilot`](1_pilot_6_participants/02_erp_pilot.ipynb) | Occipital ERP, Yes vs No | Rafaela |
+| [`03_lda_time_resolved_pilot`](1_pilot_6_participants/03_lda_time_resolved_pilot.ipynb) | Time-resolved LDA per participant | Rafaela |
+| [`04_classifier_benchmark`](1_pilot_6_participants/04_classifier_benchmark.ipynb) | 11 classifiers compared with nested cross-validation (AUC 0.49–0.52); shrinkage LDA kept | Rafaela |
+| **`2_classification/`** | Yes/No decoding on all participants | Firyal |
+| [`01_healthy_general_pattern`](2_classification/01_healthy_general_pattern.ipynb) | Main analysis: ERP, per-participant LDA, general pattern on three periods, learning curve, visual and consensus controls | |
+| [`02_tasty_…`](2_classification/02_tasty_general_pattern.ipynb), [`03_willingness_…`](2_classification/03_willingness_general_pattern.ipynb) | Same analysis for the two other questions | |
+| [`04_pooled_lda`](2_classification/04_pooled_lda.ipynb) | General pattern whitened by the noise covariance pooled over the other participants | |
+| [`05_accuracy_and_consensus`](2_classification/05_accuracy_and_consensus.ipynb) | Yes/No predictions, balanced accuracy, comparison with the consensus | |
+| [`06_normalisation_comparison`](2_classification/06_normalisation_comparison.ipynb) | z-score vs raw amplitudes, Euclidean alignment, electrode regions | |
+| **`3_regression/`** | Continuous ratings (0–100) | Firyal |
+| [`01_regression_pilot`](3_regression/01_regression_pilot.ipynb) | 9 regression models on 6 participants | |
+| [`02_ridge_accuracy`](3_regression/02_ridge_accuracy.ipynb) | Accuracy of Ali's ridge model (35 participants) once turned into Yes/No | |
+| [`mvpa/`](mvpa/README.md), `analysis35/` | Regression benchmark on 35 participants (Ridge, SVR, CatBoost, XGBoost) | Ali |
+| **HMP and temporal alignment** | | Ali |
+| [`food_prof/`](food_prof/README.txt) | Replication of the lab's HMP model and export of the event-centred EEG | |
+| [`alignment_comparison/`](alignment_comparison/README.md) | Question, response and HMP 3 alignments, per-participant decoder | |
+| [`general_hmp/`](general_hmp/README.md) | Same comparison with the general pattern | |
+| [`professor_checks/`](professor_checks/README.md) | Smoothing, high-pass filtering, trial rejection, response-hand control (35 participants) | |
+| **Shared code** | | |
+| [`outils.py`](outils.py) | Loading, grouped cross-validation, image features, visual control | all |
+| [`decoding/`](decoding/) | Image matching, response locking, general pattern, cluster tests, figures | Ali, Firyal |
+| [`project_paths.py`](project_paths.py) | Finds the EEG files | Ali |
+| [`tests/`](tests/) | Unit tests (run without the EEG data) | Ali |
+| **Outputs and inputs** | | |
+| [`results/`](results/), [`figures/`](figures/) | All tables (CSV) and figures (PNG) produced by the notebooks | |
+| [`stimuli/`](stimuli/), [`ratings/`](ratings/) | Food images, stimulus information and pilot ratings | |
 
-### How to interpret the scores
+Output files keep the names of the original notebooks: `healthy_final_*`,
+`tasty_final_*` and `willingness_final_*` come from `2_classification/01–03`,
+`prediction_test_*` from `05_accuracy_and_consensus`, and `regression_*` from
+`3_regression/01_regression_pilot`.
 
-Mean **within-participant LDA** AUC over 200–500 ms was 0.513. It exceeded 0.5 in
-81 of 112 people. The **general template** had whole-period AUCs of 0.531 (image),
-0.535 (question) and 0.545 (response). **Pooled LDA** reached 0.568 in the response
-period at γ = 0.5, the best observed setting in the grid. Its balanced accuracy
-was 56.1%. This is an exploratory model comparison on the same cohort.
+Earlier iterations of the analyses are kept on the
+[`further-iterations`](https://github.com/rafaeladsp/ML_EEG_FoodImages/tree/further-iterations) branch. They are
+superseded by the notebooks above, and their numbers can differ.
 
-The **HMP comparison** holds the decoder, trials and image folds fixed. The
-question, response and HMP 3 alignments yielded mean AUCs of 0.5042, 0.5162 and
-0.5162. These average individual time-bin AUCs. The earlier template instead
-sums scores over a period before computing AUC. Scaling and trial selection also
-differ. Compare landmarks within the matched experiment.
+## Reproducing the analyses
 
-Visual features alone achieved AUC 0.593. After the visual control, image-period
-decoding was weaker (0.510, p = 0.159 against shuffled labels). The consensus
-baseline uses other participants’ answers **to the same image**, information
-unavailable for a genuinely new image. Adding EEG yielded no detectable gain
-over this baseline for healthiness. These results leave open whether EEG also
-contains person-specific information.
-
-## Reproduce the analyses
-
-Run the following from the repository root with Python 3.12. The pinned versions
-in [requirements.txt](requirements.txt) describe the local analysis environment.
-For the optional regression models use `mvpa/requirements.txt` instead.
+### Environment
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v     # runs without the EEG data
 ```
 
-The tests run without the original EEG. They check image grouping, held-out
-participant isolation, rank-based AUC, epoch matching, input preservation and
-the consistency of the archived summaries.
+The regression benchmark uses `mvpa/requirements.txt`, and the HMP replication
+on the cluster uses `food_prof/requirements.txt` (Python 3.11).
 
-### Inputs
+### Data
 
 | Input | Where to obtain it | Used by |
 | --- | --- | --- |
-| `epoch_data.nc` (14,623,581,964 bytes) | Lab FOODEEG share, `estimation_files/` | Main analyses, native alignment, controls |
-| `epoch_data_3.nc` (4,069,731,647 bytes) | Same share, `event_wise_activity/` | HMP event 3 |
-| Ratings `FOODEEG_pXXX_ratings.csv` | [OSF](https://osf.io/y9pmf/), `ratings/in-person`, placed in `analysis35/ratings/` for the [35 IDs](analysis35/subjects.csv) | Optional regression |
-| Food images, stimulus info and pilot ratings | [stimuli](stimuli/) and [ratings](ratings/) in this checkout | Image features and pilot analyses |
+| `epoch_data.nc` (14.6 GB) | Lab FOODEEG share, `estimation_files/` | `2_classification/`, alignment analyses |
+| `epoch_data_6sujets.nc` | Same share (6 participants) | `1_pilot_6_participants/`, `3_regression/01` |
+| `epoch_data_3.nc` (4.1 GB) | Same share, `event_wise_activity/` | HMP event 3 |
+| Ratings `FOODEEG_pXXX_ratings.csv` | [OSF](https://osf.io/y9pmf/), `ratings/in-person`, placed in `analysis35/ratings/` | Regression on 35 participants |
+| Images, stimulus information, pilot ratings | [`stimuli/`](stimuli/), [`ratings/`](ratings/) | Image features |
 
-The two NetCDF exports are too large for GitHub. Obtain the matching files from
-the hosting lab via the project share. The public [OpenNeuro BIDS release](https://doi.org/10.18112/openneuro.ds007012.v1.1.0)
-contains the original recordings. Recreating the event-centred export additionally
-requires the lab's fitted HMP model. See [upstream processing](#upstream-processing).
+The NetCDF files are too large for GitHub. The original recordings are on
+[OpenNeuro](https://doi.org/10.18112/openneuro.ds007012.v1.1.0). Point the
+code to your local copies before starting Jupyter:
 
 ```bash
-export FOODEEG_NATIVE="/path/to/estimation_files/epoch_data.nc"
-export FOODEEG_HMP3="/path/to/event_wise_activity/epoch_data_3.nc"
-export FOODEEG_JOBS=2
+export FOODEEG_NATIVE="/path/to/epoch_data.nc"
+export FOODEEG_PILOT="/path/to/epoch_data_6sujets.nc"
+export FOODEEG_HMP3="/path/to/epoch_data_3.nc"
+export FOODEEG_JOBS=2          # 1 reduces memory use
 python -m jupyterlab
 ```
 
-Replace both example paths. Without overrides [project_paths.py](project_paths.py)
-also searches the repository's `estimation_files/` and `event_wise_activity/`
-directories, the corresponding `food_prof/` paths and the original native file in
-`~/Downloads/`. The pilot loader selects six specific recordings from the native
-file if `epoch_data_6sujets.nc` is unavailable. `FOODEEG_PILOT` overrides that subset.
-Set `FOODEEG_JOBS=1` to reduce memory use in the main notebooks.
+Without these variables, [`project_paths.py`](project_paths.py) looks in
+`estimation_files/`, `event_wise_activity/` and `food_prof/` at the root, then
+in `~/Downloads/`.
 
-### Order and evaluation
+### Order
 
-1. Open [healthy_final.ipynb](healthy_final.ipynb) at the repository root and
-   run the cells in order. [Shared functions](decoding/) match images, extract
-   features, fit the template decoders, test time clusters and plot results.
-   [outils.py](outils.py) contains the grouped LDA and visual features.
-   Reruns write to `results/` and `figures/`. Use a separate checkout to compare
-   against the archived files. LDA curves are cached in `results_all_subjects/`.
-2. Run [pooled_lda.ipynb](pooled_lda.ipynb), [prediction_test.ipynb](prediction_test.ipynb)
-   and [normalisation_comparison.ipynb](normalisation_comparison.ipynb) independently.
-   Each starts from native epochs. The [taste](tasty_final.ipynb) and
-   [willingness](willingness_final.ipynb) notebooks reuse the main analysis for
-   the two secondary questions (111 eligible participants each).
-3. Run the matched analyses below from the root. They are independent of the
-   previous notebooks. `--out` keeps new files separate from archived results.
+1. **Notebooks.** Each notebook can be run on its own, from top to bottom. Its
+   first cell moves to the repository root, so it can be opened from its
+   folder. Results are written to `results/` and `figures/`; use a separate
+   checkout to compare a rerun with the archived files. The main analysis is
+   [`2_classification/01_healthy_general_pattern.ipynb`](2_classification/01_healthy_general_pattern.ipynb);
+   its per-participant LDA curves are cached in `results_all_subjects/`.
+   Unattended run:
+   ```bash
+   python -m jupyter nbconvert --execute --to notebook --ExecutePreprocessor.timeout=-1 \
+       --output-dir=runs 2_classification/01_healthy_general_pattern.ipynb
+   ```
+2. **HMP and alignment analyses** (independent of the notebooks; `--out`
+   keeps new files apart from the archived results):
+   ```bash
+   python food_prof/resume_hmp.py --workers 2 --out runs/event3
+   python alignment_comparison/compare_alignments.py --workers 2 --out runs/own
+   python general_hmp/run_general.py --workers 2 --repeats 10 --out runs/general
+   ```
+   For a quick check, use `--subjects 3` (own) or `--subjects 6 --repeats 1`
+   (general) with another output folder.
+3. **On the Jed cluster**, copy the checkout, set the data paths and
+   `FOODEEG_VENV` (default `~/venvs/food`), then submit from the analysis
+   folder, e.g. `cd general_hmp && mkdir -p logs && sbatch run_jed.sbatch --out results_rerun`.
+   The same applies to `alignment_comparison/run_jed.sbatch` and
+   `food_prof/resume_hmp.sbatch` (4 CPUs, 16 GB; adjust the Slurm account).
+4. **Optional preprocessing** from the raw BIDS release (writes a new copy and
+   never edits the input):
+   ```bash
+   python 0_preprocessing/read_data.py --bids /path/to/bids --work /path/to/new-copy --out /path/to/new-epochs
+   ```
 
-```bash
-python food_prof/resume_hmp.py --workers 2 --out runs/event3
-python alignment_comparison/compare_alignments.py --workers 2 --out runs/own
-python general_hmp/run_general.py --workers 2 --repeats 10 --out runs/general
-```
+### Validation protocol
 
-For a short check, use `--subjects 3` for own or `--subjects 6 --repeats 1`
-for general with a different output directory. The [lab replication](food_prof/README.txt)
-uses complete HMP epochs. The [own](alignment_comparison/README.md) and
-[general](general_hmp/README.md) comparisons require matched windows at all three landmarks.
-
-| Protocol | Features and validation |
+| Analysis | Validation |
 | --- | --- |
-| Within-participant LDA | All views of a given image share the same label and fold. Five stratified group folds, seed 42. Standardisation and shrinkage LDA are fitted on training trials at each sample. |
-| Main templates | One valid question/image pair per participant, at least 10 Yes and 10 No answers. Mean amplitudes in 10 ms bins. Five image folds repeated ten times. General training excludes the tested participant. EEG features are standardised across each participant's valid trials before splitting, including unlabelled test EEG. |
-| Whole-period scores | Sum window scores over 100–1000 ms from image onset, 100–1500 ms from question onset or −800–0 ms from response. The time courses extend beyond these scoring windows. |
-| Visual control | Regress EEG on ten image features with an intercept per participant using training images. Apply the fitted coefficients to the held-out images. |
-| Pooled LDA | Flatten 50 ms windows. Compare estimated shrinkage and γ in {0.01, 0.1, 0.5} over three repeats of five image folds. |
-| Matched HMP | Health only, 38 bins of five samples (256 Hz). Both the scoring rule and normalisation are specific to this comparison. See the linked protocols. |
-
-The main template analyses use a fixed shuffled-label control and 10,000 sign
-flips for time clusters. The HMP comparisons use 5,000 paired sign flips and
-their own multiple-comparison correction. The protocols saved alongside the
-published outputs describe the original runs. New runs record their own code
-fingerprints. Fold models are refitted on demand.
-
-To execute the primary notebook unattended from the activated environment, use
-the command below from the root. It also regenerates the standard CSV and PNG
-outputs. The executed notebook is saved separately.
-
-```bash
-python -m jupyter nbconvert --execute --to notebook --ExecutePreprocessor.timeout=-1 --output-dir=runs healthy_final.ipynb
-```
-
-### Jed
-
-Copy the checkout with its directory structure intact. Use Python 3.11 for the
-[Jed HMP environment](food_prof/requirements.txt). Set the data paths on the
-cluster as above and set `FOODEEG_VENV` to your virtual environment (default
-`~/venvs/food`). Submit from the corresponding analysis folder, for example
-
-```bash
-cd general_hmp
-mkdir -p logs
-sbatch run_jed.sbatch --out results_rerun
-```
-
-The same procedure applies to `alignment_comparison/run_jed.sbatch` and
-`food_prof/resume_hmp.sbatch`. The scripts request four CPUs and 16 GB on
-the academic partition. Adjust the Slurm account for your allocation.
-
-### Supporting work
-
-- [Exploration](visualisation_donnees.ipynb), [pilot ERP](erp_healthy_rafi.ipynb)
-  and [pilot decoding](decoding_healthy_Rafaela.ipynb) use six participants.
-- [Preprocessing checks](professor_checks/README.md) compare smoothing, filtering,
-  amplitude rejection and the response-hand control on 35 participants.
-- [Regression benchmark](mvpa/README.md), [Ridge accuracy](ridge_accuracy.ipynb)
-  and [pilot regression](regression.ipynb) address continuous ratings. Their
-  metrics and sample sizes differ from the classification results.
-
-### Upstream processing
-
-The analysis starts from lab-provided epochs. The optional [BIDS script](0-read_data.py)
-stages a **new copy** before editing event tables, excluding split recording
-sub-105 and folders without events. It requires space for the copy and the
-lab's compatible HMP, MNE, BIDS and GEDAI environment. It applies average
-reference, 0.5–40 Hz filtering, 64 BioSemi channels, 256 Hz resampling and
-GEDAI before extracting epochs from −0.25 to 2.5 s around image and question onset.
-
-```bash
-python 0-read_data.py --bids /path/to/bids --work /path/to/new-copy --out /path/to/new-epochs
-```
-
-For optional event extraction see [the lab export notes](food_prof/README.txt).
-The fitted HMP model and its training protocol are external inputs.
+| Per-participant LDA | Five stratified folds grouped by image (the three views of an image stay together), seed 42; standardisation and shrinkage LDA fitted on training trials at each time point. |
+| General pattern | Leave one participant out × five folds over images, repeated ten times. One trial per image and participant (the trial with the question). Features: 64 electrodes × 100 ms windows, z-scored within each participant. |
+| Pooled LDA | Same splits, three repetitions; 64 electrodes × 50 ms windows; the test participant is removed from the covariance (Woodbury). Ledoit–Wolf and γ ∈ {0.01, 0.1, 0.5} are reported. |
+| Visual control | EEG regressed on ten image features within each fold, using training images only. |
+| Chance level | Answers shuffled across images; time clusters tested with 10,000 sign flips. |
+| HMP comparison | Healthiness only, identical trials and folds across alignments, 5,000 paired sign flips (see the folder READMEs). |
 
 ## Data and software credits
 
-- Chae, Grootswagers, Bode and Feuerriegel, [FOODEEG](https://doi.org/10.1038/s41597-026-07920-x),
-  *Scientific Data* (2026). [Ratings and stimuli](https://osf.io/y9pmf/).
-  The hosting lab supplied the preprocessed EEG, event-3 export and
+- Chae, Grootswagers, Bode and Feuerriegel,
+  [FOODEEG](https://doi.org/10.1038/s41597-026-07920-x), *Scientific Data*
+  (2026); [ratings and stimuli](https://osf.io/y9pmf/). The hosting lab
+  supplied the preprocessed EEG, the event-3 export and the
   [original HMP notebooks](food_prof/originals/).
-- [NumPy](https://numpy.org/), [SciPy](https://scipy.org/), [pandas](https://pandas.pydata.org/),
-  [xarray](https://xarray.dev/) and [netCDF4](https://unidata.github.io/netcdf4-python/)
-  for arrays, tabular data, statistics and EEG storage.
-- [scikit-learn](https://jmlr.org/papers/v12/pedregosa11a.html), [joblib](https://joblib.readthedocs.io/)
-  and [threadpoolctl](https://github.com/joblib/threadpoolctl) for estimation,
-  cross-validation and parallel execution. [CatBoost](https://catboost.ai/)
-  and [XGBoost](https://xgboost.readthedocs.io/) for optional regression.
-- [Pillow](https://python-pillow.org/), [Matplotlib](https://matplotlib.org/) and
-  [Jupyter](https://jupyter.org/) for image features, figures and notebooks.
-  [MNE](https://mne.tools/), [HMP](https://hmp.readthedocs.io/en/latest/) and
-  [GEDAI](https://neurotuning.github.io/gedai/dev/api/generated/gedai.gedai.Gedai.html) for upstream EEG processing.
+- NumPy, SciPy, pandas, xarray, netCDF4, scikit-learn, joblib, Matplotlib,
+  Pillow and Jupyter; CatBoost and XGBoost for the regression benchmark; MNE,
+  [HMP](https://hmp.readthedocs.io/en/latest/) and
+  [GEDAI](https://neurotuning.github.io/gedai/dev/api/generated/gedai.gedai.Gedai.html)
+  for upstream EEG processing.

@@ -92,7 +92,7 @@ class DecodingTests(unittest.TestCase):
                 load_pair(native, event, "test")
 
     def test_bids_preparation_never_edits_input(self):
-        stage = runpy.run_path(str(ROOT / "0-read_data.py"))["stage_bids"]
+        stage = runpy.run_path(str(ROOT / "0_preprocessing" / "read_data.py"))["stage_bids"]
         with TemporaryDirectory() as folder:
             root = Path(folder) / "source"
             good = root / "sub-001/eeg"

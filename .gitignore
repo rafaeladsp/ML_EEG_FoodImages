@@ -43,3 +43,6 @@ old/
 /alignment_comparison/results/sub-*.json
 /alignment_comparison/results/*.tmp
 /runs/
+
+# Report drafts and course documents (local only)
+/report/
