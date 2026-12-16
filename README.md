@@ -48,35 +48,35 @@ The folders are numbered in the order of the analysis.
 | Folder / file | Content | Author |
 | --- | --- | --- |
 | **`0_preprocessing/`** | | |
-| [`read_data.py`](0_preprocessing/read_data.py) | Optional: rebuilds the epochs from the raw BIDS release (filtering, GEDAI, epoching). The analyses start from the lab-provided epochs. | Rafaela, Ali |
+| [`read_data.py`](0_preprocessing/read_data.py) | Optional: rebuilds the epochs from the raw BIDS release (filtering, GEDAI, epoching). The analyses start from the lab-provided epochs.
 | `info.fif` | Electrode positions (MNE), produced by `read_data.py` | |
 | **`1_pilot_6_participants/`** | First tests on 6 participants | |
-| [`01_data_exploration`](1_pilot_6_participants/01_data_exploration.ipynb) | Structure of the trials, single trials vs ERP, what a classifier receives | Firyal |
-| [`02_erp_pilot`](1_pilot_6_participants/02_erp_pilot.ipynb) | Occipital ERP, Yes vs No | Rafaela |
-| [`03_lda_time_resolved_pilot`](1_pilot_6_participants/03_lda_time_resolved_pilot.ipynb) | Time-resolved LDA per participant | Rafaela |
-| [`04_classifier_benchmark`](1_pilot_6_participants/04_classifier_benchmark.ipynb) | 8 classifiers from the course and 3 tree ensembles, with and without PCA, nested cross-validation (AUC 0.49–0.52); shrinkage LDA kept | Rafaela |
+| [`01_data_exploration`](1_pilot_6_participants/01_data_exploration.ipynb) | Structure of the trials, single trials vs ERP, what a classifier receives 
+| [`02_erp_pilot`](1_pilot_6_participants/02_erp_pilot.ipynb) | Occipital ERP, Yes vs No 
+| [`03_lda_time_resolved_pilot`](1_pilot_6_participants/03_lda_time_resolved_pilot.ipynb) | Time-resolved LDA per participant
+| [`04_classifier_benchmark`](1_pilot_6_participants/04_classifier_benchmark.ipynb) | 8 classifiers from the course and 3 tree ensembles, with and without PCA, nested cross-validation (AUC 0.49–0.52); shrinkage LDA kept 
 | **`2_classification/`** | Yes/No decoding on all participants | |
-| [`01_healthy_general_pattern`](2_classification/01_healthy_general_pattern.ipynb) | Main analysis: ERP, per-participant LDA, general pattern on three periods, learning curve, visual and consensus controls | Firyal |
-| [`02_tasty_…`](2_classification/02_tasty_general_pattern.ipynb), [`03_willingness_…`](2_classification/03_willingness_general_pattern.ipynb) | Same analysis for the two other questions | Firyal |
-| [`04_pooled_lda`](2_classification/04_pooled_lda.ipynb) | General pattern whitened by the noise covariance pooled over the other participants | Firyal |
-| [`05_accuracy_and_consensus`](2_classification/05_accuracy_and_consensus.ipynb) | Yes/No predictions, balanced accuracy, comparison with the consensus | Firyal |
-| [`06_normalisation_comparison`](2_classification/06_normalisation_comparison.ipynb) | z-score vs raw amplitudes, Euclidean alignment, electrode regions | Firyal |
-| [`07_within_participant_lda_and_hybrid`](2_classification/07_within_participant_lda_and_hybrid.ipynb) | ERP for the three questions, per-participant LDA (64 vs 4 occipital electrodes), image- vs question-locked decoding, trial periods and their combination, hybrid model (own LDA + general pattern) for 3 questions × 3 periods. Written for Google Colab (see below). | Rafaela |
-| [`08_classifier_benchmark`](2_classification/08_classifier_benchmark.ipynb) | Copy of `1_pilot_6_participants/04_classifier_benchmark` | Rafaela |
+| [`01_healthy_general_pattern`](2_classification/01_healthy_general_pattern.ipynb) | Main analysis: ERP, per-participant LDA, general pattern on three periods, learning curve, visual and consensus controls 
+| [`02_tasty_…`](2_classification/02_tasty_general_pattern.ipynb), [`03_willingness_…`](2_classification/03_willingness_general_pattern.ipynb) | Same analysis for the two other questions 
+| [`04_pooled_lda`](2_classification/04_pooled_lda.ipynb) | General pattern whitened by the noise covariance pooled over the other participants 
+| [`05_accuracy_and_consensus`](2_classification/05_accuracy_and_consensus.ipynb) | Yes/No predictions, balanced accuracy, comparison with the consensus 
+| [`06_normalisation_comparison`](2_classification/06_normalisation_comparison.ipynb) | z-score vs raw amplitudes, Euclidean alignment, electrode regions 
+| [`07_within_participant_lda_and_hybrid`](2_classification/07_within_participant_lda_and_hybrid.ipynb) | ERP for the three questions, per-participant LDA (64 vs 4 occipital electrodes), image- vs question-locked decoding, trial periods and their combination, hybrid model (own LDA + general pattern) for 3 questions × 3 periods. Written for Google Colab (see below). 
+| [`08_classifier_benchmark`](2_classification/08_classifier_benchmark.ipynb) | Copy of `1_pilot_6_participants/04_classifier_benchmark`
 | **`3_regression/`** | Continuous ratings (0–100) | Firyal |
 | [`01_regression_pilot`](3_regression/01_regression_pilot.ipynb) | 9 regression models on 6 participants | |
 | [`02_ridge_accuracy`](3_regression/02_ridge_accuracy.ipynb) | Accuracy of Ali's ridge model (35 participants) once turned into Yes/No | |
 | [`mvpa/`](mvpa/README.md), `analysis35/` | Regression benchmark on 35 participants (Ridge, SVR, CatBoost, XGBoost) | Ali |
-| **HMP and temporal alignment** | | Ali |
+| **HMP and temporal alignment** | 
 | [`food_prof/`](food_prof/README.txt) | Replication of the lab's HMP model and export of the event-centred EEG | |
 | [`alignment_comparison/`](alignment_comparison/README.md) | Question, response and HMP 3 alignments, per-participant decoder | |
 | [`general_hmp/`](general_hmp/README.md) | Same comparison with the general pattern | |
 | [`professor_checks/`](professor_checks/README.md) | Smoothing, high-pass filtering, trial rejection, response-hand control (35 participants) | |
 | **Shared code** | | |
 | [`outils.py`](outils.py) | Loading, grouped cross-validation, image features, visual control | all |
-| [`decoding/`](decoding/) | Image matching, response locking, general pattern, cluster tests, figures | Ali, Firyal |
-| [`project_paths.py`](project_paths.py) | Finds the EEG files | Ali |
-| [`tests/`](tests/) | Unit tests (run without the EEG data) | Ali |
+| [`decoding/`](decoding/) | Image matching, response locking, general pattern, cluster tests, figures 
+| [`project_paths.py`](project_paths.py) | Finds the EEG files 
+| [`tests/`](tests/) | Unit tests (run without the EEG data) 
 | **Outputs and inputs** | | |
 | [`results/`](results/), [`figures/`](figures/) | All tables (CSV) and figures (PNG) produced by the notebooks | |
 | [`stimuli/`](stimuli/), [`ratings/`](ratings/) | Food images, stimulus information and pilot ratings | |
