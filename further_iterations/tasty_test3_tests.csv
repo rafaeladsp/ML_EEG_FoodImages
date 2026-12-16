@@ -1,0 +1,28 @@
+period,method,normalisation,mean AUC,n > 0.5,p Wilcoxon
+image,own template (within-subject),A: z-score,0.5156572077685339,3,0.578125
+image,general template,None,0.5521088977665829,5,0.046875
+image,"general template, weighted",None,0.5263977289671304,5,0.078125
+image,general template,A: z-score,0.552528708737155,5,0.03125
+image,"general template, weighted",A: z-score,0.5354641332567835,5,0.078125
+image,general template,A+B: + Euclidean alignment,0.5629214520023988,6,0.015625
+image,"general template, weighted",A+B: + Euclidean alignment,0.542790592247426,6,0.015625
+image,general template,A+B+C: + Procrustes,0.45397162418502074,1,0.984375
+image,"general template, weighted",A+B+C: + Procrustes,0.4626575024031648,1,0.984375
+question,own template (within-subject),A: z-score,0.4803313073349032,3,0.84375
+question,general template,None,0.5399147176699098,5,0.046875
+question,"general template, weighted",None,0.5174465082131491,4,0.109375
+question,general template,A: z-score,0.5369760184644409,5,0.046875
+question,"general template, weighted",A: z-score,0.517920873720506,4,0.15625
+question,general template,A+B: + Euclidean alignment,0.5708402693493154,6,0.015625
+question,"general template, weighted",A+B: + Euclidean alignment,0.5464131160430986,6,0.015625
+question,general template,A+B+C: + Procrustes,0.4902625091137411,3,0.78125
+question,"general template, weighted",A+B+C: + Procrustes,0.4949454008735647,3,0.65625
+response,own template (within-subject),A: z-score,0.4982553235973229,3,0.65625
+response,general template,None,0.5051069064912258,3,0.5
+response,"general template, weighted",None,0.5001605976467741,4,0.5
+response,general template,A: z-score,0.5140984397691125,4,0.421875
+response,"general template, weighted",A: z-score,0.51219310821094,4,0.34375
+response,general template,A+B: + Euclidean alignment,0.5041976488933867,2,0.65625
+response,"general template, weighted",A+B: + Euclidean alignment,0.5302870802194403,5,0.15625
+response,general template,A+B+C: + Procrustes,0.494770313220212,2,0.65625
+response,"general template, weighted",A+B+C: + Procrustes,0.4925675610901485,2,0.78125

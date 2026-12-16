@@ -1,0 +1,121 @@
+task,features,method,normalisation,subject,score
+answer (Yes/No),200–500 ms,within-subject,—,sub-006,0.7674048174048174
+answer (Yes/No),200–500 ms,within-subject,—,sub-008,0.5437037037037037
+answer (Yes/No),200–500 ms,within-subject,—,sub-009,0.4803196803196803
+answer (Yes/No),200–500 ms,within-subject,—,sub-013,0.6336507936507937
+answer (Yes/No),200–500 ms,within-subject,—,sub-014,0.37597883597883597
+answer (Yes/No),200–500 ms,within-subject,—,sub-015,0.5081818181818182
+answer (Yes/No),200–500 ms,"consensus, no EEG",—,sub-006,0.9087875417130145
+answer (Yes/No),200–500 ms,"consensus, no EEG",—,sub-008,0.8134814814814815
+answer (Yes/No),200–500 ms,"consensus, no EEG",—,sub-009,0.9038299070684315
+answer (Yes/No),200–500 ms,"consensus, no EEG",—,sub-013,0.7993296415039348
+answer (Yes/No),200–500 ms,"consensus, no EEG",—,sub-014,0.8122106481481481
+answer (Yes/No),200–500 ms,"consensus, no EEG",—,sub-015,0.8712121212121212
+answer (Yes/No),200–500 ms,"cross-subject, new person",None,sub-006,0.35511679644048944
+answer (Yes/No),200–500 ms,"cross-subject, new person",None,sub-008,0.5496296296296297
+answer (Yes/No),200–500 ms,"cross-subject, new person",None,sub-009,0.42157138834131236
+answer (Yes/No),200–500 ms,"cross-subject, new person",None,sub-013,0.39347129116875545
+answer (Yes/No),200–500 ms,"cross-subject, new person",None,sub-014,0.48958333333333337
+answer (Yes/No),200–500 ms,"cross-subject, new person",None,sub-015,0.527216610549944
+answer (Yes/No),200–500 ms,"cross-subject, new person",A: z-score,sub-006,0.4085094549499444
+answer (Yes/No),200–500 ms,"cross-subject, new person",A: z-score,sub-008,0.4317037037037037
+answer (Yes/No),200–500 ms,"cross-subject, new person",A: z-score,sub-009,0.41847366938890457
+answer (Yes/No),200–500 ms,"cross-subject, new person",A: z-score,sub-013,0.40804430195278346
+answer (Yes/No),200–500 ms,"cross-subject, new person",A: z-score,sub-014,0.46759259259259256
+answer (Yes/No),200–500 ms,"cross-subject, new person",A: z-score,sub-015,0.5218855218855218
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B: + Euclidean alignment,sub-006,0.435761957730812
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B: + Euclidean alignment,sub-008,0.5152592592592592
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B: + Euclidean alignment,sub-009,0.39678963672205014
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B: + Euclidean alignment,sub-013,0.41824540950160305
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B: + Euclidean alignment,sub-014,0.4690393518518518
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B: + Euclidean alignment,sub-015,0.4898989898989899
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B+C: + Procrustes,sub-006,0.6326473859844272
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B+C: + Procrustes,sub-008,0.5105185185185186
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B+C: + Procrustes,sub-009,0.6812165587158547
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B+C: + Procrustes,sub-013,0.4800349752258817
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B+C: + Procrustes,sub-014,0.5957754629629629
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B+C: + Procrustes,sub-015,0.6077441077441078
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",None,sub-006,0.3669103812853813
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",None,sub-008,0.5373848428260193
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",None,sub-009,0.40290413290413285
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",None,sub-013,0.4141550925925926
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",None,sub-014,0.4533333333333333
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",None,sub-015,0.534428811928812
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A: z-score,sub-006,0.39932147713397714
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A: z-score,sub-008,0.4553750389044507
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A: z-score,sub-009,0.4065427165427165
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A: z-score,sub-013,0.4042757936507937
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A: z-score,sub-014,0.4751322751322752
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A: z-score,sub-015,0.469078514078514
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-006,0.37712530525030524
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-008,0.5181504824151884
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-009,0.39787249787249784
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-013,0.41053406084656086
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-014,0.4467195767195767
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-015,0.446948051948052
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-006,0.5919314366189365
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-008,0.5044880174291938
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-009,0.6158289858289858
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-013,0.46040674603174603
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-014,0.4879894179894181
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-015,0.5520336145336145
+answer (Yes/No),9 windows,within-subject,—,sub-006,0.5933372183372183
+answer (Yes/No),9 windows,within-subject,—,sub-008,0.43111111111111117
+answer (Yes/No),9 windows,within-subject,—,sub-009,0.5142157842157843
+answer (Yes/No),9 windows,within-subject,—,sub-013,0.4276190476190477
+answer (Yes/No),9 windows,within-subject,—,sub-014,0.47671957671957677
+answer (Yes/No),9 windows,within-subject,—,sub-015,0.5171728271728272
+answer (Yes/No),9 windows,"consensus, no EEG",—,sub-006,0.9087875417130145
+answer (Yes/No),9 windows,"consensus, no EEG",—,sub-008,0.8134814814814815
+answer (Yes/No),9 windows,"consensus, no EEG",—,sub-009,0.9038299070684315
+answer (Yes/No),9 windows,"consensus, no EEG",—,sub-013,0.7993296415039348
+answer (Yes/No),9 windows,"consensus, no EEG",—,sub-014,0.8122106481481481
+answer (Yes/No),9 windows,"consensus, no EEG",—,sub-015,0.8712121212121212
+answer (Yes/No),9 windows,"cross-subject, new person",None,sub-006,0.48832035595105666
+answer (Yes/No),9 windows,"cross-subject, new person",None,sub-008,0.5519999999999999
+answer (Yes/No),9 windows,"cross-subject, new person",None,sub-009,0.5757533089270628
+answer (Yes/No),9 windows,"cross-subject, new person",None,sub-013,0.4395220052462838
+answer (Yes/No),9 windows,"cross-subject, new person",None,sub-014,0.5147569444444444
+answer (Yes/No),9 windows,"cross-subject, new person",None,sub-015,0.6616161616161615
+answer (Yes/No),9 windows,"cross-subject, new person",A: z-score,sub-006,0.47552836484983313
+answer (Yes/No),9 windows,"cross-subject, new person",A: z-score,sub-008,0.536
+answer (Yes/No),9 windows,"cross-subject, new person",A: z-score,sub-009,0.3705998310335117
+answer (Yes/No),9 windows,"cross-subject, new person",A: z-score,sub-013,0.41678810842320024
+answer (Yes/No),9 windows,"cross-subject, new person",A: z-score,sub-014,0.5057870370370371
+answer (Yes/No),9 windows,"cross-subject, new person",A: z-score,sub-015,0.6902356902356902
+answer (Yes/No),9 windows,"cross-subject, new person",A+B: + Euclidean alignment,sub-006,0.5088987764182424
+answer (Yes/No),9 windows,"cross-subject, new person",A+B: + Euclidean alignment,sub-008,0.5546666666666666
+answer (Yes/No),9 windows,"cross-subject, new person",A+B: + Euclidean alignment,sub-009,0.5085891298225852
+answer (Yes/No),9 windows,"cross-subject, new person",A+B: + Euclidean alignment,sub-013,0.41970271058000586
+answer (Yes/No),9 windows,"cross-subject, new person",A+B: + Euclidean alignment,sub-014,0.5263310185185185
+answer (Yes/No),9 windows,"cross-subject, new person",A+B: + Euclidean alignment,sub-015,0.6388888888888888
+answer (Yes/No),9 windows,"cross-subject, new person",A+B+C: + Procrustes,sub-006,0.6904894327030033
+answer (Yes/No),9 windows,"cross-subject, new person",A+B+C: + Procrustes,sub-008,0.5635555555555556
+answer (Yes/No),9 windows,"cross-subject, new person",A+B+C: + Procrustes,sub-009,0.7358490566037735
+answer (Yes/No),9 windows,"cross-subject, new person",A+B+C: + Procrustes,sub-013,0.5246283882250073
+answer (Yes/No),9 windows,"cross-subject, new person",A+B+C: + Procrustes,sub-014,0.6304976851851851
+answer (Yes/No),9 windows,"cross-subject, new person",A+B+C: + Procrustes,sub-015,0.6296296296296297
+answer (Yes/No),9 windows,"cross-subject, new person + new images",None,sub-006,0.4469279331779332
+answer (Yes/No),9 windows,"cross-subject, new person + new images",None,sub-008,0.5585146280734516
+answer (Yes/No),9 windows,"cross-subject, new person + new images",None,sub-009,0.5021371221371222
+answer (Yes/No),9 windows,"cross-subject, new person + new images",None,sub-013,0.43534060846560846
+answer (Yes/No),9 windows,"cross-subject, new person + new images",None,sub-014,0.5387830687830688
+answer (Yes/No),9 windows,"cross-subject, new person + new images",None,sub-015,0.535939430939431
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A: z-score,sub-006,0.4979536435786436
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A: z-score,sub-008,0.5179092748210394
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A: z-score,sub-009,0.4503663003663004
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A: z-score,sub-013,0.45361607142857147
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A: z-score,sub-014,0.5506878306878307
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A: z-score,sub-015,0.4726772301772302
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-006,0.4622695707070707
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-008,0.5258792405851229
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-009,0.49024494024494025
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-013,0.44155257936507936
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-014,0.5361904761904762
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B: + Euclidean alignment,sub-015,0.5498502423502423
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-006,0.548148760961261
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-008,0.48398615001556183
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-009,0.6485821585821585
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-013,0.4457093253968254
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-014,0.45671957671957675
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B+C: + Procrustes,sub-015,0.524988714988715

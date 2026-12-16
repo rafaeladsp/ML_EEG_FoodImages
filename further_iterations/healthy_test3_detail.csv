@@ -1,0 +1,163 @@
+period,method,normalisation,subject,AUC
+image,own template (within-subject),A: z-score,sub-006,0.5629496891996892
+image,own template (within-subject),A: z-score,sub-008,0.36874074074074065
+image,own template (within-subject),A: z-score,sub-009,0.5125814185814186
+image,own template (within-subject),A: z-score,sub-013,0.48992592592592593
+image,own template (within-subject),A: z-score,sub-014,0.5561428571428572
+image,own template (within-subject),A: z-score,sub-015,0.35840859140859144
+image,general template,None,sub-006,0.49872539647172004
+image,general template,None,sub-008,0.4999175968295551
+image,general template,None,sub-009,0.5092988049925936
+image,general template,None,sub-013,0.46995036723897016
+image,general template,None,sub-014,0.46514767964090714
+image,general template,None,sub-015,0.45719949773810065
+image,"general template, weighted",None,sub-006,0.5002122661516044
+image,"general template, weighted",None,sub-008,0.5054327801219248
+image,"general template, weighted",None,sub-009,0.5181558388256337
+image,"general template, weighted",None,sub-013,0.47866355825547
+image,"general template, weighted",None,sub-014,0.47928266037225015
+image,"general template, weighted",None,sub-015,0.46890268276113867
+image,general template,A: z-score,sub-006,0.512504418035668
+image,general template,A: z-score,sub-008,0.5022361620792348
+image,general template,A: z-score,sub-009,0.528184617863217
+image,general template,A: z-score,sub-013,0.46804512603409665
+image,general template,A: z-score,sub-014,0.471065153342243
+image,general template,A: z-score,sub-015,0.45663173767953175
+image,"general template, weighted",A: z-score,sub-006,0.5190735427426604
+image,"general template, weighted",A: z-score,sub-008,0.4969505281726644
+image,"general template, weighted",A: z-score,sub-009,0.5391051721720259
+image,"general template, weighted",A: z-score,sub-013,0.4765336940428852
+image,"general template, weighted",A: z-score,sub-014,0.4937804929812477
+image,"general template, weighted",A: z-score,sub-015,0.4951280567199685
+image,general template,A+B: + Euclidean alignment,sub-006,0.42802346632126054
+image,general template,A+B: + Euclidean alignment,sub-008,0.4831661995805765
+image,general template,A+B: + Euclidean alignment,sub-009,0.4862256760303393
+image,general template,A+B: + Euclidean alignment,sub-013,0.511008524155583
+image,general template,A+B: + Euclidean alignment,sub-014,0.4714770595797105
+image,general template,A+B: + Euclidean alignment,sub-015,0.5091575029681646
+image,"general template, weighted",A+B: + Euclidean alignment,sub-006,0.459601970605647
+image,"general template, weighted",A+B: + Euclidean alignment,sub-008,0.47292857495818025
+image,"general template, weighted",A+B: + Euclidean alignment,sub-009,0.4350027040597862
+image,"general template, weighted",A+B: + Euclidean alignment,sub-013,0.47625262618644976
+image,"general template, weighted",A+B: + Euclidean alignment,sub-014,0.4510664697323947
+image,"general template, weighted",A+B: + Euclidean alignment,sub-015,0.5138270520329343
+image,general template,A+B+C: + Procrustes,sub-006,0.524077278386102
+image,general template,A+B+C: + Procrustes,sub-008,0.5190786513538062
+image,general template,A+B+C: + Procrustes,sub-009,0.4918008425326537
+image,general template,A+B+C: + Procrustes,sub-013,0.47479054462694165
+image,general template,A+B+C: + Procrustes,sub-014,0.540038102463412
+image,general template,A+B+C: + Procrustes,sub-015,0.4350480399910547
+image,"general template, weighted",A+B+C: + Procrustes,sub-006,0.5268737719252424
+image,"general template, weighted",A+B+C: + Procrustes,sub-008,0.4670239654208308
+image,"general template, weighted",A+B+C: + Procrustes,sub-009,0.5039458066658145
+image,"general template, weighted",A+B+C: + Procrustes,sub-013,0.47895581399809345
+image,"general template, weighted",A+B+C: + Procrustes,sub-014,0.5594444860157902
+image,"general template, weighted",A+B+C: + Procrustes,sub-015,0.4558884359785095
+question,own template (within-subject),A: z-score,sub-006,0.4713257575757575
+question,own template (within-subject),A: z-score,sub-008,0.5626666666666666
+question,own template (within-subject),A: z-score,sub-009,0.5428031968031969
+question,own template (within-subject),A: z-score,sub-013,0.46952910052910046
+question,own template (within-subject),A: z-score,sub-014,0.6135132275132275
+question,own template (within-subject),A: z-score,sub-015,0.5200669330669332
+question,general template,None,sub-006,0.5168488704922529
+question,general template,None,sub-008,0.5589482687111365
+question,general template,None,sub-009,0.5726404017128669
+question,general template,None,sub-013,0.5130049067218185
+question,general template,None,sub-014,0.4904281722606026
+question,general template,None,sub-015,0.5124942561523445
+question,"general template, weighted",None,sub-006,0.4770860983379366
+question,"general template, weighted",None,sub-008,0.5333591480508083
+question,"general template, weighted",None,sub-009,0.5309669016698816
+question,"general template, weighted",None,sub-013,0.46088688007254186
+question,"general template, weighted",None,sub-014,0.5156863580247868
+question,"general template, weighted",None,sub-015,0.4668168300245506
+question,general template,A: z-score,sub-006,0.5017277315549374
+question,general template,A: z-score,sub-008,0.5454800504148415
+question,general template,A: z-score,sub-009,0.5729215731271653
+question,general template,A: z-score,sub-013,0.5178665129124689
+question,general template,A: z-score,sub-014,0.49855756720346506
+question,general template,A: z-score,sub-015,0.539327440805382
+question,"general template, weighted",A: z-score,sub-006,0.47011772629603515
+question,"general template, weighted",A: z-score,sub-008,0.5376060258218733
+question,"general template, weighted",A: z-score,sub-009,0.5212817457704262
+question,"general template, weighted",A: z-score,sub-013,0.4769983256122962
+question,"general template, weighted",A: z-score,sub-014,0.5221914408010576
+question,"general template, weighted",A: z-score,sub-015,0.49049752963539733
+question,general template,A+B: + Euclidean alignment,sub-006,0.47340243756787875
+question,general template,A+B: + Euclidean alignment,sub-008,0.5104583827442767
+question,general template,A+B: + Euclidean alignment,sub-009,0.5595799801011682
+question,general template,A+B: + Euclidean alignment,sub-013,0.5141137408343291
+question,general template,A+B: + Euclidean alignment,sub-014,0.4772061524038111
+question,general template,A+B: + Euclidean alignment,sub-015,0.49558123861432685
+question,"general template, weighted",A+B: + Euclidean alignment,sub-006,0.46283442279398157
+question,"general template, weighted",A+B: + Euclidean alignment,sub-008,0.5200584906293111
+question,"general template, weighted",A+B: + Euclidean alignment,sub-009,0.5373237836008734
+question,"general template, weighted",A+B: + Euclidean alignment,sub-013,0.5059868158121834
+question,"general template, weighted",A+B: + Euclidean alignment,sub-014,0.5234332359963164
+question,"general template, weighted",A+B: + Euclidean alignment,sub-015,0.48141337774426013
+question,general template,A+B+C: + Procrustes,sub-006,0.44281016790943256
+question,general template,A+B+C: + Procrustes,sub-008,0.5283865213626242
+question,general template,A+B+C: + Procrustes,sub-009,0.5524835974318366
+question,general template,A+B+C: + Procrustes,sub-013,0.5049255484439308
+question,general template,A+B+C: + Procrustes,sub-014,0.5314298591809234
+question,general template,A+B+C: + Procrustes,sub-015,0.571617411115573
+question,"general template, weighted",A+B+C: + Procrustes,sub-006,0.5044825072803014
+question,"general template, weighted",A+B+C: + Procrustes,sub-008,0.5640265041474407
+question,"general template, weighted",A+B+C: + Procrustes,sub-009,0.48937421021244554
+question,"general template, weighted",A+B+C: + Procrustes,sub-013,0.5119553594553594
+question,"general template, weighted",A+B+C: + Procrustes,sub-014,0.49656891843250206
+question,"general template, weighted",A+B+C: + Procrustes,sub-015,0.5895151612412642
+response,own template (within-subject),A: z-score,sub-006,0.5458857808857808
+response,own template (within-subject),A: z-score,sub-008,0.5692288069073783
+response,own template (within-subject),A: z-score,sub-009,0.5008376068376068
+response,own template (within-subject),A: z-score,sub-013,0.5286984126984127
+response,own template (within-subject),A: z-score,sub-014,0.6122832722832723
+response,own template (within-subject),A: z-score,sub-015,0.5502074592074592
+response,general template,None,sub-006,0.626616425921573
+response,general template,None,sub-008,0.49146146095749954
+response,general template,None,sub-009,0.5937305610363097
+response,general template,None,sub-013,0.5654588384790591
+response,general template,None,sub-014,0.4457431048249278
+response,general template,None,sub-015,0.5650741312559495
+response,"general template, weighted",None,sub-006,0.5943162158511424
+response,"general template, weighted",None,sub-008,0.46913506682502953
+response,"general template, weighted",None,sub-009,0.5626340323421875
+response,"general template, weighted",None,sub-013,0.5297019788490377
+response,"general template, weighted",None,sub-014,0.4607358264517928
+response,"general template, weighted",None,sub-015,0.5187528557301284
+response,general template,A: z-score,sub-006,0.6039919004606504
+response,general template,A: z-score,sub-008,0.4824496075010867
+response,general template,A: z-score,sub-009,0.5710617191631897
+response,general template,A: z-score,sub-013,0.5733202402172991
+response,general template,A: z-score,sub-014,0.44480090545754225
+response,general template,A: z-score,sub-015,0.5740369033323579
+response,"general template, weighted",A: z-score,sub-006,0.5492994404152493
+response,"general template, weighted",A: z-score,sub-008,0.46810001285033853
+response,"general template, weighted",A: z-score,sub-009,0.5388256078294849
+response,"general template, weighted",A: z-score,sub-013,0.5174257486794251
+response,"general template, weighted",A: z-score,sub-014,0.4631820521190746
+response,"general template, weighted",A: z-score,sub-015,0.5091249466022193
+response,general template,A+B: + Euclidean alignment,sub-006,0.5154358917226564
+response,general template,A+B: + Euclidean alignment,sub-008,0.5237965592290272
+response,general template,A+B: + Euclidean alignment,sub-009,0.6041772091000701
+response,general template,A+B: + Euclidean alignment,sub-013,0.5527060591913533
+response,general template,A+B: + Euclidean alignment,sub-014,0.4622258811872211
+response,general template,A+B: + Euclidean alignment,sub-015,0.5655402787448242
+response,"general template, weighted",A+B: + Euclidean alignment,sub-006,0.5099067541935189
+response,"general template, weighted",A+B: + Euclidean alignment,sub-008,0.49724121174198066
+response,"general template, weighted",A+B: + Euclidean alignment,sub-009,0.5190004370011053
+response,"general template, weighted",A+B: + Euclidean alignment,sub-013,0.5802030721185133
+response,"general template, weighted",A+B: + Euclidean alignment,sub-014,0.5021065945450017
+response,"general template, weighted",A+B: + Euclidean alignment,sub-015,0.5512817216453579
+response,general template,A+B+C: + Procrustes,sub-006,0.4313680726952785
+response,general template,A+B+C: + Procrustes,sub-008,0.5102336773831894
+response,general template,A+B+C: + Procrustes,sub-009,0.5354048247998783
+response,general template,A+B+C: + Procrustes,sub-013,0.5371122233567087
+response,general template,A+B+C: + Procrustes,sub-014,0.486455309223004
+response,general template,A+B+C: + Procrustes,sub-015,0.5823239420512148
+response,"general template, weighted",A+B+C: + Procrustes,sub-006,0.483519152484226
+response,"general template, weighted",A+B+C: + Procrustes,sub-008,0.5172107421201864
+response,"general template, weighted",A+B+C: + Procrustes,sub-009,0.48027255531653934
+response,"general template, weighted",A+B+C: + Procrustes,sub-013,0.5126547593202005
+response,"general template, weighted",A+B+C: + Procrustes,sub-014,0.45389553698607366
+response,"general template, weighted",A+B+C: + Procrustes,sub-015,0.5820208116799026

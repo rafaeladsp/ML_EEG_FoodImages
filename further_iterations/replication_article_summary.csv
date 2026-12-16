@@ -1,0 +1,73 @@
+target,variant,subject,labels,before image (-100–0 ms),150–1000 ms
+healthiness,article (folds over trials),sub-006,real,0.044562531054792964,0.15471818248879382
+healthiness,article (folds over trials),sub-006,shuffled,0.02825281904764303,0.03653964204498124
+healthiness,article (folds over trials),sub-008,real,-0.03166397032170354,0.004955747085948918
+healthiness,article (folds over trials),sub-008,shuffled,0.029135612907033377,0.007977040595024394
+healthiness,article (folds over trials),sub-009,real,-0.03222494672237133,0.04885460219044556
+healthiness,article (folds over trials),sub-009,shuffled,-0.01859193758984743,0.024273949412195753
+healthiness,article (folds over trials),sub-013,real,-0.04686341230762608,0.06546739585061946
+healthiness,article (folds over trials),sub-013,shuffled,-0.022933044511765012,-0.05859441134014617
+healthiness,article (folds over trials),sub-014,real,-0.03406163353532078,-0.031943779946865085
+healthiness,article (folds over trials),sub-014,shuffled,-0.05021295292829272,-0.04501399454823234
+healthiness,article (folds over trials),sub-015,real,-0.006170238574903205,0.01893647769058195
+healthiness,article (folds over trials),sub-015,shuffled,-0.0440991776891921,-0.00847787030024412
+healthiness,grouped by image,sub-006,real,0.05360726060857283,0.14714435265301098
+healthiness,grouped by image,sub-006,shuffled,-0.016850395249495526,-0.0681557440769208
+healthiness,grouped by image,sub-008,real,-0.02548754940177474,0.0030467690000461215
+healthiness,grouped by image,sub-008,shuffled,-0.006457275397836117,-0.004038153738565777
+healthiness,grouped by image,sub-009,real,-0.04368624725890443,0.052900760056814725
+healthiness,grouped by image,sub-009,shuffled,0.05268224763641553,-0.04416144634493956
+healthiness,grouped by image,sub-013,real,-0.0472231337276815,0.06510895034770676
+healthiness,grouped by image,sub-013,shuffled,-0.01714195174998003,-0.004042315896528342
+healthiness,grouped by image,sub-014,real,-0.027984524746893093,-0.035778674291868186
+healthiness,grouped by image,sub-014,shuffled,-0.019655680205866385,-0.015220080956111628
+healthiness,grouped by image,sub-015,real,-0.012093482068389989,0.015126688667168634
+healthiness,grouped by image,sub-015,shuffled,0.03028490974095917,-0.04205475397640052
+tastiness,article (folds over trials),sub-006,real,0.024796624988682955,0.1452861802085208
+tastiness,article (folds over trials),sub-006,shuffled,0.046435217958793476,0.07210839800495086
+tastiness,article (folds over trials),sub-008,real,0.0009151307258741671,0.014685006399818625
+tastiness,article (folds over trials),sub-008,shuffled,-0.026009089907860765,-0.019902664218306054
+tastiness,article (folds over trials),sub-009,real,0.05658910606994041,0.03516093420423513
+tastiness,article (folds over trials),sub-009,shuffled,-0.029654298802029994,-0.001263812207490826
+tastiness,article (folds over trials),sub-013,real,-0.0359886030277736,0.005632825472326026
+tastiness,article (folds over trials),sub-013,shuffled,-0.07422326013387523,0.007312420075438598
+tastiness,article (folds over trials),sub-014,real,0.018340249994524764,0.034594707959771376
+tastiness,article (folds over trials),sub-014,shuffled,-0.028324261903035865,-0.007852539437858371
+tastiness,article (folds over trials),sub-015,real,0.011201033246650088,0.08163219288049632
+tastiness,article (folds over trials),sub-015,shuffled,0.013848961406435142,0.052202603348108126
+tastiness,grouped by image,sub-006,real,0.016409852709827803,0.134916229621131
+tastiness,grouped by image,sub-006,shuffled,-0.005373706770551964,0.015323334252320362
+tastiness,grouped by image,sub-008,real,0.0010554480739970763,0.018260758867224964
+tastiness,grouped by image,sub-008,shuffled,-0.02524170910462542,-0.04505037658095439
+tastiness,grouped by image,sub-009,real,0.05646772882776814,0.03266764742078234
+tastiness,grouped by image,sub-009,shuffled,-0.01235255251951132,-0.08183365408965433
+tastiness,grouped by image,sub-013,real,-0.019509817282303943,0.0025715689332274404
+tastiness,grouped by image,sub-013,shuffled,-0.018799110920078223,0.044050107717841555
+tastiness,grouped by image,sub-014,real,0.021910954027262144,0.034908603222547865
+tastiness,grouped by image,sub-014,shuffled,0.03812004349780442,0.050406573382356
+tastiness,grouped by image,sub-015,real,0.01919232353045389,0.06774646217153951
+tastiness,grouped by image,sub-015,shuffled,-0.023571575434336696,-0.03876035839333941
+willingness,article (folds over trials),sub-006,real,0.06108634643305967,0.1549689830118395
+willingness,article (folds over trials),sub-006,shuffled,0.01708772213267897,0.05374941385170821
+willingness,article (folds over trials),sub-008,real,0.026444262412469232,-0.009813383450648982
+willingness,article (folds over trials),sub-008,shuffled,0.04288260496680768,-0.0219369969238781
+willingness,article (folds over trials),sub-009,real,0.04048945181577157,0.038290394180830016
+willingness,article (folds over trials),sub-009,shuffled,-0.06669872319100642,-0.0024652634463060573
+willingness,article (folds over trials),sub-013,real,-0.0362405086050146,0.007559354840609751
+willingness,article (folds over trials),sub-013,shuffled,-0.0610573877282415,0.015247117110709276
+willingness,article (folds over trials),sub-014,real,0.019383844263781445,0.010904561744063842
+willingness,article (folds over trials),sub-014,shuffled,-0.025959228051190303,-0.019016667166496443
+willingness,article (folds over trials),sub-015,real,0.026372055227385127,0.07251217544452333
+willingness,article (folds over trials),sub-015,shuffled,0.008362379826480009,0.04009582914550772
+willingness,grouped by image,sub-006,real,0.05910758819014409,0.14750342027030328
+willingness,grouped by image,sub-006,shuffled,-0.018362665925144846,0.009919535441529228
+willingness,grouped by image,sub-008,real,0.023512586000101116,-0.0075299523793045855
+willingness,grouped by image,sub-008,shuffled,0.036674252546741434,-0.024855470020645733
+willingness,grouped by image,sub-009,real,0.04088337929789688,0.03327290498401592
+willingness,grouped by image,sub-009,shuffled,0.02803557617799924,-0.08508980844006594
+willingness,grouped by image,sub-013,real,-0.024329285579104333,0.003598189121974585
+willingness,grouped by image,sub-013,shuffled,-0.0176296407745895,0.04643504353468436
+willingness,grouped by image,sub-014,real,0.02456462917872435,0.01350264372945422
+willingness,grouped by image,sub-014,shuffled,0.04091596038770937,0.05322755320255007
+willingness,grouped by image,sub-015,real,0.0298804299250549,0.05775429584307925
+willingness,grouped by image,sub-015,shuffled,-0.016023408642426226,-0.0461410008598983

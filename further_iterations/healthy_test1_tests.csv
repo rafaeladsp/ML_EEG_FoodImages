@@ -1,0 +1,21 @@
+task,features,method,normalisation,mean,n above chance,p (above chance),p (vs within)
+answer (Yes/No),200–500 ms,within-subject,—,0.5515399415399416,4,0.21875,
+answer (Yes/No),200–500 ms,"consensus, no EEG",—,0.8514752235211885,6,0.015625,
+answer (Yes/No),200–500 ms,"cross-subject, new person",None,0.4560981749105774,2,0.890625,0.5625
+answer (Yes/No),200–500 ms,"cross-subject, new person",A: z-score,0.44270154074557516,1,0.984375,0.21875
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B: + Euclidean alignment,0.4541657674940944,1,0.96875,0.21875
+answer (Yes/No),200–500 ms,"cross-subject, new person",A+B+C: + Procrustes,0.5846561681919588,5,0.046875,0.6875
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",None,0.4515194324783785,2,0.953125,0.3125
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A: z-score,0.43495430257378787,0,1.0,0.21875
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B: + Euclidean alignment,0.4328916625086969,1,0.984375,0.15625
+answer (Yes/No),200–500 ms,"cross-subject, new person + new images",A+B+C: + Procrustes,0.5354463697386491,4,0.15625,0.84375
+answer (Yes/No),9 windows,within-subject,—,0.4933625941959276,3,0.65625,
+answer (Yes/No),9 windows,"consensus, no EEG",—,0.8514752235211885,6,0.015625,
+answer (Yes/No),9 windows,"cross-subject, new person",None,0.5386614626975016,4,0.15625,0.21875
+answer (Yes/No),9 windows,"cross-subject, new person",A: z-score,0.4991565052632121,3,0.578125,1.0
+answer (Yes/No),9 windows,"cross-subject, new person",A+B: + Euclidean alignment,0.5261795318158179,5,0.15625,0.5625
+answer (Yes/No),9 windows,"cross-subject, new person",A+B+C: + Procrustes,0.6291082913170257,6,0.015625,0.03125
+answer (Yes/No),9 windows,"cross-subject, new person + new images",None,0.5029404652627693,4,0.5,0.6875
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A: z-score,0.49053505850993595,2,0.71875,1.0
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B: + Euclidean alignment,0.500997841573822,3,0.578125,0.6875
+answer (Yes/No),9 windows,"cross-subject, new person + new images",A+B+C: + Procrustes,0.5180224477773497,3,0.421875,0.5625

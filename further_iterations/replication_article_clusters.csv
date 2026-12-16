@@ -1,0 +1,26 @@
+target,variant,from (ms),to (ms),cluster mass,p,significant (p < .05)
+healthiness,article (folds over trials),230,240,3.735809372689895,0.390625,False
+healthiness,article (folds over trials),350,360,3.414184777173171,0.453125,False
+healthiness,article (folds over trials),630,640,5.015871855670964,0.1875,False
+healthiness,article (folds over trials),720,730,5.958857593173237,0.09375,False
+healthiness,grouped by image,190,200,3.890986742467011,0.296875,False
+healthiness,grouped by image,220,230,4.2088813432413295,0.21875,False
+healthiness,grouped by image,330,350,7.334815568214429,0.0625,False
+healthiness,grouped by image,590,600,3.464280732641642,0.34375,False
+healthiness,grouped by image,890,900,3.5067313524342163,0.34375,False
+tastiness,article (folds over trials),-50,-40,4.854950896582651,0.25,False
+tastiness,article (folds over trials),220,230,3.5910717967353527,0.515625,False
+tastiness,article (folds over trials),530,550,8.232879087400692,0.0625,False
+tastiness,article (folds over trials),560,570,4.08482039200076,0.390625,False
+tastiness,article (folds over trials),710,720,4.085880836345901,0.390625,False
+tastiness,article (folds over trials),810,820,3.479059558501424,0.53125,False
+tastiness,article (folds over trials),830,840,3.6054544398111825,0.515625,False
+tastiness,article (folds over trials),960,970,3.598232740716571,0.515625,False
+tastiness,grouped by image,-50,-40,4.467911535570999,0.171875,False
+tastiness,grouped by image,890,900,4.246533143653655,0.1875,False
+tastiness,grouped by image,990,1000,5.078828289273297,0.125,False
+willingness,article (folds over trials),560,570,3.6328864233117573,0.4375,False
+willingness,article (folds over trials),650,660,3.6968649184186195,0.4375,False
+willingness,grouped by image,640,650,3.6940709951174973,0.28125,False
+willingness,grouped by image,660,670,4.496038453858256,0.15625,False
+willingness,grouped by image,910,920,4.489654705510276,0.15625,False

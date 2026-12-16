@@ -1,0 +1,31 @@
+period,method,normalisation,mean AUC,n > 0.5,p (> 0.5),p (vs within)
+image,within-subject,—,0.49184392767726104,4,0.421875,
+image,"consensus, no EEG",—,0.8514752235211885,6,0.015625,
+image,"cross-subject, new person",None,0.48703567133921055,3,0.71875,0.84375
+image,"cross-subject, new person",A: z-score,0.48643452655061026,1,0.96875,0.84375
+image,"cross-subject, new person",A+B: + Euclidean alignment,0.476721411901654,1,0.96875,0.6875
+image,"cross-subject, new person",A+B+C: + Procrustes,0.5409567657726287,6,0.015625,0.3125
+image,"cross-subject, new person + new images",None,0.4507314733877234,1,0.984375,0.5625
+image,"cross-subject, new person + new images",A: z-score,0.4503617777239101,1,0.984375,0.5625
+image,"cross-subject, new person + new images",A+B: + Euclidean alignment,0.48927584726910717,2,0.890625,0.84375
+image,"cross-subject, new person + new images",A+B+C: + Procrustes,0.48876810303893636,3,0.578125,0.6875
+question,within-subject,—,0.5329148937482271,3,0.28125,
+question,"consensus, no EEG",—,0.8514752235211885,6,0.015625,
+question,"cross-subject, new person",None,0.5357811831719038,5,0.046875,0.6875
+question,"cross-subject, new person",A: z-score,0.5489903609377441,6,0.015625,0.84375
+question,"cross-subject, new person",A+B: + Euclidean alignment,0.500119709499523,2,0.78125,0.3125
+question,"cross-subject, new person",A+B+C: + Procrustes,0.5285069564990623,4,0.109375,0.4375
+question,"cross-subject, new person + new images",None,0.5193356477854026,5,0.15625,0.5625
+question,"cross-subject, new person + new images",A: z-score,0.5400136665485931,5,0.03125,0.84375
+question,"cross-subject, new person + new images",A+B: + Euclidean alignment,0.47995346043752907,2,0.953125,0.21875
+question,"cross-subject, new person + new images",A+B+C: + Procrustes,0.5108349186443549,3,0.421875,0.4375
+response,within-subject,—,0.5445180723156914,5,0.078125,
+response,"consensus, no EEG",—,0.8539924151361061,6,0.015625,
+response,"cross-subject, new person",None,0.5335337400115506,4,0.21875,0.84375
+response,"cross-subject, new person",A: z-score,0.5555083161749715,4,0.078125,1.0
+response,"cross-subject, new person",A+B: + Euclidean alignment,0.5385547982024611,5,0.078125,1.0
+response,"cross-subject, new person",A+B+C: + Procrustes,0.49142197607864074,2,0.71875,0.5625
+response,"cross-subject, new person + new images",None,0.5158718458519594,3,0.34375,0.84375
+response,"cross-subject, new person + new images",A: z-score,0.5265518876816224,4,0.34375,1.0
+response,"cross-subject, new person + new images",A+B: + Euclidean alignment,0.5213657127104097,4,0.28125,0.84375
+response,"cross-subject, new person + new images",A+B+C: + Procrustes,0.4858204813915041,2,0.890625,0.09375
