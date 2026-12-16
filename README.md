@@ -17,15 +17,20 @@ for training.
 
 | Model | Image | Question | Response | Where |
 | --- | --- | --- | --- | --- |
-| Per-participant LDA (200–500 ms) | 0.513 | | | [step 2](2_classification/01_healthy_general_pattern.ipynb) |
-| General pattern (mean Yes − No pattern of the other participants) | 0.531 | 0.535 | 0.545 | [step 3](2_classification/01_healthy_general_pattern.ipynb) |
-| Pooled LDA (γ = 0.5) | 0.538 | 0.562 | **0.568** | [pooled LDA](2_classification/04_pooled_lda.ipynb) |
+| Participant's own LDA | 0.522 | 0.532 | 0.548 | [07](2_classification/07_within_participant_lda_and_hybrid.ipynb) |
+| General pattern (mean Yes − No pattern of the other participants) | 0.531 | 0.535 | 0.545 | [01](2_classification/01_healthy_general_pattern.ipynb) |
+| Hybrid model (own LDA + general pattern) | 0.535 | 0.545 | 0.558 | [07](2_classification/07_within_participant_lda_and_hybrid.ipynb) |
+| Pooled LDA (γ = 0.5) | 0.538 | 0.562 | **0.568** | [04](2_classification/04_pooled_lda.ipynb) |
 | General pattern after the visual control | 0.510 (n.s.) | 0.528 | 0.533 | [step 4](2_classification/01_healthy_general_pattern.ipynb) |
 | Image features alone, no EEG | 0.593 | | | [step 4](2_classification/01_healthy_general_pattern.ipynb) |
 | Answers of the other participants (consensus) | 0.895 | | | [consensus](2_classification/05_accuracy_and_consensus.ipynb) |
 
-- The answer is decoded above chance, best close to the decision. The pooled
-  LDA reaches a balanced accuracy of 56.1% (chance 50%).
+- The answer is decoded above chance, but weakly: within each participant,
+  AUC 0.520 over 200–500 ms after the image. No classifier from the course
+  does clearly better than a shrinkage LDA.
+- Decoding is best close to the decision, and borrowing information from the
+  other participants helps more than changing the classifier. The pooled LDA
+  reaches a balanced accuracy of 56.1% (chance 50%).
 - During the image, the decoded signal is mostly explained by the visual
   features of the food. Around the decision, it is not.
 - Adding the EEG to the consensus does not improve the prediction: the EEG
@@ -49,13 +54,15 @@ The folders are numbered in the order of the analysis.
 | [`01_data_exploration`](1_pilot_6_participants/01_data_exploration.ipynb) | Structure of the trials, single trials vs ERP, what a classifier receives | Firyal |
 | [`02_erp_pilot`](1_pilot_6_participants/02_erp_pilot.ipynb) | Occipital ERP, Yes vs No | Rafaela |
 | [`03_lda_time_resolved_pilot`](1_pilot_6_participants/03_lda_time_resolved_pilot.ipynb) | Time-resolved LDA per participant | Rafaela |
-| [`04_classifier_benchmark`](1_pilot_6_participants/04_classifier_benchmark.ipynb) | 11 classifiers compared with nested cross-validation (AUC 0.49–0.52); shrinkage LDA kept | Rafaela |
-| **`2_classification/`** | Yes/No decoding on all participants | Firyal |
-| [`01_healthy_general_pattern`](2_classification/01_healthy_general_pattern.ipynb) | Main analysis: ERP, per-participant LDA, general pattern on three periods, learning curve, visual and consensus controls | |
-| [`02_tasty_…`](2_classification/02_tasty_general_pattern.ipynb), [`03_willingness_…`](2_classification/03_willingness_general_pattern.ipynb) | Same analysis for the two other questions | |
-| [`04_pooled_lda`](2_classification/04_pooled_lda.ipynb) | General pattern whitened by the noise covariance pooled over the other participants | |
-| [`05_accuracy_and_consensus`](2_classification/05_accuracy_and_consensus.ipynb) | Yes/No predictions, balanced accuracy, comparison with the consensus | |
-| [`06_normalisation_comparison`](2_classification/06_normalisation_comparison.ipynb) | z-score vs raw amplitudes, Euclidean alignment, electrode regions | |
+| [`04_classifier_benchmark`](1_pilot_6_participants/04_classifier_benchmark.ipynb) | 8 classifiers from the course and 3 tree ensembles, with and without PCA, nested cross-validation (AUC 0.49–0.52); shrinkage LDA kept | Rafaela |
+| **`2_classification/`** | Yes/No decoding on all participants | |
+| [`01_healthy_general_pattern`](2_classification/01_healthy_general_pattern.ipynb) | Main analysis: ERP, per-participant LDA, general pattern on three periods, learning curve, visual and consensus controls | Firyal |
+| [`02_tasty_…`](2_classification/02_tasty_general_pattern.ipynb), [`03_willingness_…`](2_classification/03_willingness_general_pattern.ipynb) | Same analysis for the two other questions | Firyal |
+| [`04_pooled_lda`](2_classification/04_pooled_lda.ipynb) | General pattern whitened by the noise covariance pooled over the other participants | Firyal |
+| [`05_accuracy_and_consensus`](2_classification/05_accuracy_and_consensus.ipynb) | Yes/No predictions, balanced accuracy, comparison with the consensus | Firyal |
+| [`06_normalisation_comparison`](2_classification/06_normalisation_comparison.ipynb) | z-score vs raw amplitudes, Euclidean alignment, electrode regions | Firyal |
+| [`07_within_participant_lda_and_hybrid`](2_classification/07_within_participant_lda_and_hybrid.ipynb) | ERP for the three questions, per-participant LDA (64 vs 4 occipital electrodes), image- vs question-locked decoding, trial periods and their combination, hybrid model (own LDA + general pattern) for 3 questions × 3 periods. Written for Google Colab (see below). | Rafaela |
+| [`08_classifier_benchmark`](2_classification/08_classifier_benchmark.ipynb) | Copy of `1_pilot_6_participants/04_classifier_benchmark` | Rafaela |
 | **`3_regression/`** | Continuous ratings (0–100) | Firyal |
 | [`01_regression_pilot`](3_regression/01_regression_pilot.ipynb) | 9 regression models on 6 participants | |
 | [`02_ridge_accuracy`](3_regression/02_ridge_accuracy.ipynb) | Accuracy of Ali's ridge model (35 participants) once turned into Yes/No | |
@@ -136,6 +143,11 @@ in `~/Downloads/`.
    python -m jupyter nbconvert --execute --to notebook --ExecutePreprocessor.timeout=-1 \
        --output-dir=runs 2_classification/01_healthy_general_pattern.ipynb
    ```
+   [`07_within_participant_lda_and_hybrid`](2_classification/07_within_participant_lda_and_hybrid.ipynb)
+   was run on Google Colab: its first cell mounts Google Drive and reads
+   `epoch_data.nc` from `ROOT`, and its per-participant results are cached in
+   folders under `ROOT`. To run it elsewhere, remove the two `drive` lines and
+   set `ROOT` and `FILE` to local paths.
 2. **HMP and alignment analyses** (independent of the notebooks; `--out`
    keeps new files apart from the archived results):
    ```bash
@@ -162,7 +174,8 @@ in `~/Downloads/`.
 | --- | --- |
 | Per-participant LDA | Five stratified folds grouped by image (the three views of an image stay together), seed 42; standardisation and shrinkage LDA fitted on training trials at each time point. |
 | General pattern | Leave one participant out × five folds over images, repeated ten times. One trial per image and participant (the trial with the question). Features: 64 electrodes × 100 ms windows, z-scored within each participant. |
-| Pooled LDA | Same splits, three repetitions; 64 electrodes × 50 ms windows; the test participant is removed from the covariance (Woodbury). Ledoit–Wolf and γ ∈ {0.01, 0.1, 0.5} are reported. |
+| Hybrid model | Images split into five folds shared by all participants; own LDA and general pattern fitted on the training images only, scores z-scored and added with equal weights; features: 64 electrodes × 200 ms bins. |
+| Pooled LDA | Same splits as the general pattern, three repetitions; 64 electrodes × 50 ms windows; the test participant is removed from the covariance (Woodbury). Ledoit–Wolf and γ ∈ {0.01, 0.1, 0.5} are reported. |
 | Visual control | EEG regressed on ten image features within each fold, using training images only. |
 | Chance level | Answers shuffled across images; time clusters tested with 10,000 sign flips. |
 | HMP comparison | Healthiness only, identical trials and folds across alignments, 5,000 paired sign flips (see the folder READMEs). |
