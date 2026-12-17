@@ -66,7 +66,7 @@ def trial_times(subject, native_path, hmp_path):
     ) as h:
         sf = float(n.attrs["sfreq"])
         first = int(n["sample"].values[0])
-        relative = h["sample"].values
+        relative = np.rint(h["sample"].values).astype(np.intp)
         ns = n.sel(recording=subject)
         question = ns.sel(epoch=epochs)
         native = question.data.transpose("epoch", "channel", "sample").values

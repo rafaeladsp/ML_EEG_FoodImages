@@ -12,8 +12,7 @@ of the food.
 
 ## Main results (*Healthy?*, 112 participants)
 
-All scores are ROC AUCs (0.5 = chance) for participants and images never used
-for training.
+Scores are ROC AUCs on held-out images. The general pattern and pooled LDA also hold out the test participant.
 
 | Model | Image | Question | Response | Where |
 | --- | --- | --- | --- | --- |
