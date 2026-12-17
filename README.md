@@ -17,12 +17,18 @@ Scores are ROC AUCs on held-out images. The general pattern and pooled LDA also 
 | Model | Image | Question | Response | Where |
 | --- | --- | --- | --- | --- |
 | Participant's own LDA | 0.522 | 0.532 | 0.548 | [07](2_classification/07_within_participant_lda_and_hybrid.ipynb) |
-| General pattern (mean Yes − No pattern of the other participants) | 0.531 | 0.535 | 0.545 | [01](2_classification/01_healthy_general_pattern.ipynb) |
+| General pattern (mean Yes − No pattern of the other participants) | 0.531 | 0.535 | 0.541 | [07](2_classification/07_within_participant_lda_and_hybrid.ipynb) |
 | Hybrid model (own LDA + general pattern) | 0.535 | 0.545 | 0.558 | [07](2_classification/07_within_participant_lda_and_hybrid.ipynb) |
 | Pooled LDA (γ = 0.5) | 0.538 | 0.562 | **0.568** | [04](2_classification/04_pooled_lda.ipynb) |
 | General pattern after the visual control | 0.510 (n.s.) | 0.528 | 0.533 | [step 4](2_classification/01_healthy_general_pattern.ipynb) |
 | Image features alone, no EEG | 0.593 | | | [step 4](2_classification/01_healthy_general_pattern.ipynb) |
 | Answers of the other participants (consensus) | 0.895 | | | [consensus](2_classification/05_accuracy_and_consensus.ipynb) |
+
+Own LDA, general pattern and hybrid model are computed in notebook 07 on the
+same features and splits, as in Table I of the report. Notebook 01 measures
+the general pattern alone, with 100 ms windows and 10 repetitions of the folds
+(0.531 / 0.535 / 0.545), and notebook 04 recomputes it on the pooled LDA's
+splits for that comparison.
 
 - The answer is decoded above chance, but weakly: within each participant,
   AUC 0.520 over 200–500 ms after the image. No classifier from the course
