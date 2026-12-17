@@ -62,7 +62,7 @@ The folders are numbered in the order of the analysis.
 | [`07_within_participant_lda_and_hybrid`](2_classification/07_within_participant_lda_and_hybrid.ipynb) | ERP for the three questions, per-participant LDA (64 vs 4 occipital electrodes), image- vs question-locked decoding, trial periods and their combination, hybrid model (own LDA + general pattern) for 3 questions × 3 periods. Written for Google Colab (see below). |
 | **`3_regression/`** | Continuous ratings (0–100) |
 | [`01_regression_pilot`](3_regression/01_regression_pilot.ipynb) | 9 regression models on 6 participants |
-| [`02_ridge_accuracy`](3_regression/02_ridge_accuracy.ipynb) | Accuracy of Ali's ridge model (35 participants) once turned into Yes/No |
+| [`02_ridge_accuracy`](3_regression/02_ridge_accuracy.ipynb) | Accuracy of the ridge model of `regression_benchmark/` (35 participants) once turned into Yes/No |
 | [`regression_benchmark/`](#regression-benchmark), `ratings_35_participants/` | Regression benchmark on 35 participants (Ridge, SVR, CatBoost, XGBoost) |
 | **[`hmp_analyses/`](#hmp-analyses)** | HMP and temporal alignment |
 | [`hmp_analyses/lab_replication/`](#lab-replication) | Replication of the lab's HMP model and export of the event-centred EEG |
