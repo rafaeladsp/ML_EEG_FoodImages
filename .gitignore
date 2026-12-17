@@ -6,10 +6,10 @@
 # Local Python files and resumable analysis caches
 __pycache__/
 *.py[cod]
-/mvpa/results_*/sub-*.joblib
-/mvpa/results_*/sub-*.tmp
-/mvpa/results_*/protocol.json
-/analysis35/ratings/
+/regression_benchmark/results_*/sub-*.joblib
+/regression_benchmark/results_*/sub-*.tmp
+/regression_benchmark/results_*/protocol.json
+/ratings_35_participants/ratings/
 
 # per-participant cache, recomputed by the notebooks
 results_all_subjects/
@@ -18,30 +18,30 @@ results_all_subjects/
 old/
 
 # Reproducible professor checks: keep per-subject caches local
-/professor_checks/temporal_results/sub-*.csv
-/professor_checks/temporal_results/sub-*.json
-/professor_checks/temporal_results/*.tmp
-/professor_checks/temporal_results/protocol.json
+/preprocessing_checks/temporal_results/sub-*.csv
+/preprocessing_checks/temporal_results/sub-*.json
+/preprocessing_checks/temporal_results/*.tmp
+/preprocessing_checks/temporal_results/protocol.json
 
 # Environments, editor state and data copied from the lab
 .venv/
 .ipynb_checkpoints/
 .DS_Store
-/food_prof.zip
+/hmp_analyses/lab_replication.zip
 /data/
 /estimation_files/
-/food_prof/estimation_files/
-/food_prof/exported_events/
+/hmp_analyses/lab_replication/estimation_files/
+/hmp_analyses/lab_replication/exported_events/
 **/logs/
 **/results_smoke/
 **/results_rerun/
 **/results_one_subject/
-/food_prof/plots_smoke/
-/food_prof/plots/cache/
-/food_prof/choice/
-/professor_checks/rerun_*/
-/alignment_comparison/results/sub-*.json
-/alignment_comparison/results/*.tmp
+/hmp_analyses/lab_replication/plots_smoke/
+/hmp_analyses/lab_replication/plots/cache/
+/hmp_analyses/lab_replication/choice/
+/preprocessing_checks/rerun_*/
+/hmp_analyses/alignment_comparison/results/sub-*.json
+/hmp_analyses/alignment_comparison/results/*.tmp
 /runs/
 
 # Report drafts and course documents (local only)

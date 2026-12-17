@@ -3,6 +3,7 @@
 import runpy
 import unittest
 from pathlib import Path
+from unittest import mock
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -10,9 +11,10 @@ import pandas as pd
 import xarray as xr
 from sklearn.metrics import roc_auc_score
 
-from alignment_comparison.matched import load_pair
-from general_hmp.run_general import fold_auc, template_fold
-from professor_checks.run_checks import folds
+from hmp_analyses.alignment_comparison.hmp3_timing import trial_times
+from hmp_analyses.alignment_comparison.matched import load_pair
+from hmp_analyses.general_hmp.run_general import fold_auc, template_fold
+from preprocessing_checks.run_checks import folds
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -90,6 +92,57 @@ class DecodingTests(unittest.TestCase):
             hmp.to_netcdf(event)
             with self.assertRaisesRegex(ValueError, "metadata mismatch"):
                 load_pair(native, event, "test")
+
+    def test_hmp3_timing_recovers_known_event_times(self):
+        # Three trials, each an image epoch followed by a question epoch. The
+        # "export" copies each question epoch around a known event sample;
+        # the third copy is altered, so it must not be matched.
+        rng = np.random.default_rng(0)
+        samples = np.arange(-64, 300)
+        epochs = [0, 1, 2, 3, 4, 5]
+        ds = xr.Dataset(
+            coords={"recording": ["test"], "epoch": epochs, "channel": ["Oz", "Pz"], "sample": samples},
+            attrs={"sfreq": 256},
+        )
+        question = [False, True] * 3
+        fields = dict(
+            event_name=["display", "choice"] * 3,
+            event_type=["health"] * 6,
+            food_image_code=list("aabbcc"),
+            trial_total=[1, 1, 2, 2, 3, 3],
+            resp_choice=["Yes", "Yes", "No", "No", "Yes", "Yes"],
+            onset=[10.0, 12.0, 20.0, 22.1, 30.0, 32.0],
+            response_time=np.where(question, np.repeat([100, 120, 150], 2), np.nan) / 256,
+        )
+        for field, values in fields.items():
+            ds[field] = (("recording", "epoch"), np.array([values]))
+        ds["data"] = (
+            ("recording", "epoch", "channel", "sample"),
+            rng.normal(scale=1e-5, size=(1, 6, 2, len(samples))).astype(np.float32),
+        )
+        relative = np.arange(-64, 126)
+        events = {1: 40, 3: 70, 5: 10}
+        hmp = ds.sel(epoch=[1, 3, 5]).isel(sample=slice(len(relative))).copy(deep=True)
+        hmp = hmp.assign_coords(sample=relative)
+        for i, (epoch, k) in enumerate(events.items()):
+            window = ds["data"].sel(epoch=epoch).sel(sample=k + relative).values
+            hmp["data"].values[:, i] = window
+        hmp["data"].values[:, 2] += 1e-6
+        with TemporaryDirectory() as directory:
+            native, event = Path(directory) / "native.nc", Path(directory) / "hmp.nc"
+            ds.to_netcdf(native)
+            hmp.to_netcdf(event)
+            # Three trials cannot meet the 10 Yes / 10 No inclusion rule; bypass it here.
+            with mock.patch(
+                "hmp_analyses.alignment_comparison.hmp3_timing.inclusion_status", return_value="ok"
+            ):
+                rows = pd.DataFrame(trial_times("test", native, event))
+        self.assertEqual(rows.matched.tolist(), [True, True, False])
+        np.testing.assert_allclose(rows.after_question_ms[:2], [40 / 256 * 1000, 70 / 256 * 1000])
+        np.testing.assert_allclose(rows.before_press_ms[:2], [(100 - 40) / 0.256, (120 - 70) / 0.256])
+        np.testing.assert_allclose(
+            rows.after_image_ms[:2], [2000 + 40 / 0.256, 2100 + 70 / 0.256], rtol=1e-9
+        )
 
     def test_bids_preparation_never_edits_input(self):
         stage = runpy.run_path(str(ROOT / "0_preprocessing" / "read_data.py"))["stage_bids"]

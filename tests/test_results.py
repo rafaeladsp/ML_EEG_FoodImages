@@ -11,15 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ReportResults(unittest.TestCase):
     def test_matched_trials_agree_across_experiments(self):
-        own = pd.read_csv(ROOT / "alignment_comparison/results/participants.csv")
-        general = pd.read_csv(ROOT / "general_hmp/results/participants.csv")
+        own = pd.read_csv(ROOT / "hmp_analyses/alignment_comparison/results/participants.csv")
+        general = pd.read_csv(ROOT / "hmp_analyses/general_hmp/results/participants.csv")
         cols = ["subject", "n_matched", "n_yes", "n_no", "status"]
         pd.testing.assert_frame_equal(own[cols], general[cols])
         self.assertEqual(len(general), 112)
         self.assertTrue((general.n_matched == general.n_yes + general.n_no).all())
 
     def test_paired_contrasts_use_the_entire_time_grid(self):
-        for folder in ("general_hmp/results/real", "alignment_comparison/results"):
+        for folder in ("hmp_analyses/general_hmp/results/real", "hmp_analyses/alignment_comparison/results"):
             with self.subTest(folder=folder):
                 path = ROOT / folder
                 detail = pd.read_csv(path / "curves_detail.csv")
@@ -34,7 +34,7 @@ class ReportResults(unittest.TestCase):
                     self.assertAlmostEqual(delta, expected, delta=0.000101)
 
     def test_general_shuffle_summary(self):
-        path = ROOT / "general_hmp/results"
+        path = ROOT / "hmp_analyses/general_hmp/results"
         summary = pd.read_csv(path / "real_vs_shuffled_summary.csv").set_index("alignment")
         for condition, column in (("real", "mean_auc"), ("shuffled", "mean_shuffled_auc")):
             detail = pd.read_csv(path / condition / "curves_detail.csv")
